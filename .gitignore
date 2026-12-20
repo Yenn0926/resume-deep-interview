@@ -1,0 +1,13 @@
+.DS_Store
+.env
+backend/.env
+backend/.venv/
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+__pycache__/
+*.py[cod]
+*.egg-info/
+.uploads/
+.screenshots/
+.trae-html-share-packages/

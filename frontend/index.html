@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="锚定真实项目经历的 AI 模拟面试与结构化复盘工具">
+  <title>深面 · 项目经历深挖演练</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 32 32"><path d="M7 5.5h12.5A5.5 5.5 0 0 1 25 11v15.5H12.5A5.5 5.5 0 0 1 7 21V5.5Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11h8M12 16h8M12 21h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m22 6 3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m5 5-5-5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v6h6M8 13h8M8 17h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 5V3h6v2M9 11h6M9 15h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.1 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.1a2 2 0 0 0-3.4 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6M12 7h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l3.5-.7L19 10.8a2.1 2.1 0 0 0 0-3l-.8-.8a2.1 2.1 0 0 0-3 0L6.7 15.5 6 19a.8.8 0 0 0-2 1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 7V4h6v3M3 12h18M10 12v2h4v-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3v-6a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-8 18-2.5-7.5L3 11l18-8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m10.5 13.5 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.1 8a7 7 0 0 1 11.7-1L20 12M4 12l2.2 5a7 7 0 0 0 11.7-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 7h5v5H7a4 4 0 0 0 3 4v2a6 6 0 0 1-5-6V7Zm10 0h5v5h-3a4 4 0 0 0 3 4v2a6 6 0 0 1-5-6V7Z" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4 9a12 12 0 0 1 16 0M7 13a8 8 0 0 1 10 0M10 17a3 3 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="20" r="1" fill="currentColor"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" id="brand-link" aria-label="深面首页">
+        <span class="brand-mark"><svg><use href="#i-logo"></use></svg></span>
+        <span><strong>深面</strong><small>DEEP INTERVIEW</small></span>
+      </a>
+      <div class="header-right">
+        <div class="health-pill checking" id="health-status" role="status">
+          <span class="health-dot"></span><span class="health-text">正在连接服务</span>
+        </div>
+        <span class="header-divider"></span>
+        <span class="header-note">不替你说得更好，只帮你准备得更真</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="stepper-wrap" aria-label="演练进度">
+    <ol class="stepper" id="stepper">
+      <li data-step="gate" class="active"><span class="step-number">1</span><span class="step-copy"><strong>验证口令</strong><small>匿名进入</small></span></li>
+      <li data-step="setup"><span class="step-number">2</span><span class="step-copy"><strong>核对经历</strong><small>解析与配置</small></span></li>
+      <li data-step="interview"><span class="step-number">3</span><span class="step-copy"><strong>项目深挖</strong><small>最多 6 轮</small></span></li>
+      <li data-step="report"><span class="step-number">4</span><span class="step-copy"><strong>结构化复盘</strong><small>带走改写</small></span></li>
+    </ol>
+  </nav>
+
+  <main class="app-main">
+    <section class="screen active" id="screen-gate" aria-labelledby="gate-title">
+      <div class="gate-layout">
+        <div class="gate-hero">
+          <div class="eyebrow"><span></span>只围绕你的真实项目发问</div>
+          <h1 id="gate-title">把简历里的每一句，<br><em>问到经得起推敲。</em></h1>
+          <p class="hero-description">不是通用题库，也不替你编造答案。选择一段项目经历，经历一场有依据、有追问、有复盘的模拟面试。</p>
+          <div class="hero-points">
+            <div><span class="point-icon"><svg><use href="#i-file"></use></svg></span><span><strong>锚定简历原文</strong><small>每个问题都来自你选中的项目</small></span></div>
+            <div><span class="point-icon"><svg><use href="#i-message"></use></svg></span><span><strong>四维连续深挖</strong><small>指标、贡献、权衡与复盘归因</small></span></div>
+            <div><span class="point-icon"><svg><use href="#i-edit"></use></svg></span><span><strong>证据化复盘</strong><small>指出具体缺口，给出填空式改写</small></span></div>
+          </div>
+          <div class="hero-footnote"><svg><use href="#i-shield"></use></svg>无需注册 · 原文件不留存 · 匿名访客标识</div>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-icon"><svg><use href="#i-lock"></use></svg></div>
+          <p class="section-kicker">WELCOME BACK</p>
+          <h2>输入口令，开始演练</h2>
+          <p class="auth-description">口令用于控制内测访问，不会要求你注册账号。</p>
+          <form id="auth-form" novalidate>
+            <label class="field-label" for="passcode">访问口令</label>
+            <div class="input-with-icon">
+              <svg><use href="#i-lock"></use></svg>
+              <input id="passcode" name="passcode" type="password" autocomplete="current-password" placeholder="请输入访问口令" required>
+            </div>
+            <div class="passcode-hint">
+              <span>默认体验口令：<code>INTERVIEW2026</code></span>
+              <button class="text-button" type="button" id="fill-passcode">一键填入</button>
+            </div>
+            <p class="inline-error" id="auth-error" role="alert" hidden></p>
+            <button class="button primary large full" id="auth-submit" type="submit">
+              <span>进入演练</span><svg><use href="#i-arrow-right"></use></svg>
+            </button>
+          </form>
+          <div class="auth-privacy"><svg><use href="#i-shield"></use></svg><p>我们将在本机生成匿名访客标识，用于恢复你的演练进度。不会保存上传的简历原文件。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-setup" aria-labelledby="setup-title" hidden>
+      <div class="page-heading">
+        <div><p class="section-kicker">PREPARE YOUR STORY</p><h1 id="setup-title">先选择一段值得深挖的经历</h1><p>上传整份简历，或直接粘贴一段项目。AI 切块后，仍需由你核对事实与项目边界。</p></div>
+        <div class="privacy-chip"><svg><use href="#i-shield"></use></svg>内存解析 · 自动脱敏</div>
+      </div>
+
+      <section class="panel source-panel" aria-labelledby="source-title">
+        <div class="panel-heading compact">
+          <div><span class="panel-index">01</span><div><h2 id="source-title">提供项目材料</h2><p>支持 PDF、DOCX、TXT，单个文件不超过 10MB</p></div></div>
+          <button class="button ghost small" id="reset-resume" type="button" hidden><svg><use href="#i-refresh"></use></svg>重新提供材料</button>
+        </div>
+        <div id="source-input-area">
+          <div class="source-tabs" role="tablist" aria-label="材料提供方式">
+            <button class="source-tab active" id="tab-upload" role="tab" aria-selected="true" aria-controls="panel-upload" data-source="upload" type="button"><svg><use href="#i-upload"></use></svg>上传简历</button>
+            <button class="source-tab" id="tab-paste" role="tab" aria-selected="false" aria-controls="panel-paste" data-source="paste" type="button"><svg><use href="#i-paste"></use></svg>粘贴文本</button>
+          </div>
+          <div class="source-content">
+            <div id="panel-upload" role="tabpanel" aria-labelledby="tab-upload">
+              <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="选择或拖入简历文件">
+                <input id="resume-file" type="file" accept=".pdf,.docx,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+                <span class="upload-icon"><svg><use href="#i-upload"></use></svg></span>
+                <h3>拖拽简历到这里，或 <span>选择本地文件</span></h3>
+                <p>PDF / DOCX / TXT · 最大 10MB</p>
+                <div class="dropzone-tags"><span>双栏 PDF</span><span>实习与项目经历</span><span>校园与科研实践</span></div>
+              </div>
+            </div>
+            <div id="panel-paste" role="tabpanel" aria-labelledby="tab-paste" hidden>
+              <label class="field-label" for="resume-text">粘贴整份简历或单段项目经历</label>
+              <textarea id="resume-text" class="resume-textarea" rows="9" placeholder="建议包含：项目背景、你的职责、关键动作、量化结果与复盘。&#10;&#10;如果上传扫描件无法提取文字，可在这里直接粘贴项目原文。"></textarea>
+              <div class="textarea-footer"><span id="resume-char-count">0 字</span><span>仅提交当前文本用于实时解析</span></div>
+              <div class="paste-actions"><button class="button primary" id="parse-text-button" type="button"><svg><use href="#i-paste"></use></svg>解析并生成项目卡片</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="parse-status" id="parse-status" role="status" hidden></div>
+        <div class="privacy-notice"><svg><use href="#i-shield"></use></svg><span>您的简历仅在内存中实时解析并自动脱敏，绝不保存原文件</span></div>
+      </section>
+
+      <div id="project-workspace" hidden>
+        <div class="security-alert" id="injection-alert" hidden><svg><use href="#i-shield"></use></svg><div><strong>已识别并隔离可疑文本指令</strong><p>材料中的指令性内容只作为简历数据处理，不会改变面试规则。</p></div></div>
+        <div class="setup-columns">
+          <section class="panel projects-panel" aria-labelledby="projects-title">
+            <div class="panel-heading compact">
+              <div><span class="panel-index">02</span><div><h2 id="projects-title">核对项目卡片</h2><p id="project-count-label">选择一张卡片，确认时间、职责与成果</p></div></div>
+              <span class="soft-badge">可编辑</span>
+            </div>
+            <div class="single-card-warning" id="single-card-warning" hidden><svg><use href="#i-alert"></use></svg><span>目前仅识别到一张卡片。请特别确认它没有混入教育、技能或自我评价等非项目内容；边界不准时请改为粘贴单段项目。</span></div>
+            <div class="project-list" id="project-list"></div>
+            <div class="project-editor" id="project-editor"></div>
+            <button class="text-button repair-link" id="repair-split" type="button">项目切分不准确？改为粘贴单段项目</button>
+          </section>
+
+          <aside class="panel config-panel" aria-labelledby="config-title">
+            <div class="panel-heading compact"><div><span class="panel-index">03</span><div><h2 id="config-title">配置这场演练</h2><p>岗位决定追问侧重点</p></div></div></div>
+            <fieldset class="config-group"><legend>目标岗位</legend><div class="role-grid" id="role-grid">
+              <button type="button" class="role-button selected" data-role="pm"><span class="role-dot"></span>产品</button>
+              <button type="button" class="role-button" data-role="ops"><span class="role-dot"></span>运营</button>
+              <button type="button" class="role-button" data-role="ba"><span class="role-dot"></span>商分</button>
+              <button type="button" class="role-button" data-role="mt"><span class="role-dot"></span>管培生</button>
+              <button type="button" class="role-button disabled-role" data-gray-role="研发" aria-disabled="true">研发<small>敬请期待</small></button>
+              <button type="button" class="role-button disabled-role" data-gray-role="业务" aria-disabled="true">业务<small>敬请期待</small></button>
+              <button type="button" class="role-button disabled-role" data-gray-role="职能" aria-disabled="true">职能<small>敬请期待</small></button>
+            </div></fieldset>
+            <fieldset class="config-group"><legend>面试风格</legend><div class="difficulty-list">
+              <label class="difficulty-option selected"><input type="radio" name="difficulty" value="coach" checked><span class="radio-visual"></span><span><strong>温和教练模式</strong><small>语气平缓；答不上来时给一句拆解思路提示，不代编答案。</small></span><span class="mode-tag coach">COACH</span></label>
+              <label class="difficulty-option"><input type="radio" name="difficulty" value="pressure"><span class="radio-visual"></span><span><strong>实战压力面模式</strong><small>直戳硬伤、不给台阶；绕开问题或只说“我们团队”时直接追问。</small></span><span class="mode-tag pressure">PRESSURE</span></label>
+            </div></fieldset>
+            <div class="confirmation-box" id="confirmation-box">
+              <label class="check-label"><input type="checkbox" id="confirm-card"><span class="checkbox-visual"><svg><use href="#i-check"></use></svg></span><span>我已人工核对选中卡片，确认项目边界与内容准确，未混入无关经历。</span></label>
+            </div>
+            <p class="inline-error" id="start-error" role="alert" hidden></p>
+            <button class="button primary large full" id="start-session" type="button" disabled><span>开始项目深挖</span><svg><use href="#i-arrow-right"></use></svg></button>
+            <p class="start-hint">将发送当前编辑后的项目内容 · 最多 6 轮有效问答</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-interview" aria-labelledby="interview-heading" hidden>
+      <div class="session-toolbar">
+        <div class="session-project"><span class="project-symbol"><svg><use href="#i-briefcase"></use></svg></span><div><p>正在深挖</p><h1 id="interview-heading">项目演练</h1><div class="session-tags"><span id="interview-role">产品</span><span id="interview-difficulty">温和教练</span></div></div></div>
+        <button class="button danger-ghost" id="end-session" type="button"><svg><use href="#i-stop"></use></svg>提前结束并生成复盘</button>
+      </div>
+      <div class="sync-error" id="sync-error" hidden><svg><use href="#i-alert"></use></svg><span id="sync-error-text"></span><button class="text-button" id="retry-sync" type="button">重新同步</button><button class="text-button" id="restart-session" type="button" hidden>返回配置重新开练</button></div>
+      <div class="stop-banner" id="stop-banner" hidden><svg><use href="#i-info"></use></svg><span id="stop-banner-text"></span></div>
+
+      <div class="interview-layout">
+        <section class="chat-panel" aria-label="模拟面试对话">
+          <div class="chat-heading"><div><span class="interviewer-avatar small"><svg><use href="#i-message"></use></svg></span><div><h2>项目经历深挖</h2><p>所有追问均锚定你确认的项目原文</p></div></div><span class="live-badge"><i></i>实时面试</span></div>
+          <div class="chat-messages" id="chat-messages" aria-live="polite" aria-busy="false"></div>
+          <div class="stream-status" id="stream-status" role="status" hidden><span class="typing-dots"><i></i><i></i><i></i></span><span>面试官正在组织追问</span></div>
+          <div class="ai-corner-note">由 AI 模拟面试官生成，诊断与改写建议仅供参考</div>
+          <div class="chat-error" id="chat-error" role="alert" hidden><svg><use href="#i-alert"></use></svg><div><strong>本轮连接未完成</strong><p id="chat-error-message"></p><button class="button secondary small" id="retry-turn" type="button"><svg><use href="#i-refresh"></use></svg>点击重试本轮</button></div></div>
+          <form class="answer-composer" id="answer-form">
+            <label for="answer-input">你的回答</label>
+            <textarea id="answer-input" rows="4" placeholder="结合真实经历作答。建议交代背景、你的具体动作、结果数据与依据……"></textarea>
+            <div class="composer-footer">
+              <div class="composer-tools">
+                <button class="icon-button mic-button" id="mic-button" type="button" aria-label="开始语音转写" title="语音转写，需确认后发送" hidden><svg><use href="#i-mic"></use></svg></button>
+                <span id="voice-fallback" class="voice-fallback" hidden>当前浏览器不支持语音转写，请直接打字。</span>
+                <span class="keyboard-hint"><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd> + <kbd>Enter</kbd> 换行</span>
+              </div>
+              <div class="send-group"><span id="draft-status">回答仅在你确认后发送</span><button class="button primary" id="send-answer" type="submit" disabled><svg><use href="#i-send"></use></svg><span>发送回答</span></button></div>
+            </div>
+          </form>
+        </section>
+
+        <aside class="session-sidebar">
+          <section class="status-card">
+            <div class="status-card-heading"><h2>演练进度</h2><span class="status-dot-label"><i></i>进行中</span></div>
+            <div class="round-metrics"><div><strong id="round-current">0</strong><span>/ 6</span><small>有效轮次</small></div><div><strong id="request-current">0</strong><span>/ 12</span><small>总请求</small></div></div>
+            <div class="dimension-heading"><span>四维审查清单</span><small>由后端状态实时更新</small></div>
+            <div class="dimension-list" id="dimension-list"></div>
+          </section>
+          <section class="status-card contradiction-card" id="contradiction-card" hidden><svg><use href="#i-alert"></use></svg><div><strong>检测到事实矛盾</strong><p>面试官将优先核实口述与简历中的数据或事实。</p></div></section>
+          <section class="status-card interview-tips"><h2>高质量回答提示</h2><ul><li>先说你本人做了什么，再说团队协作</li><li>数据带上口径、周期与比较基线</li><li>不确定的数据不要编，可说明估算方法</li></ul></section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen report-screen" id="screen-report" aria-labelledby="report-title" hidden>
+      <div class="report-loading panel" id="report-loading" hidden>
+        <span class="loading-ring"></span><h2>正在生成你的结构化复盘</h2><p>逐轮核对回答证据、识别核心漏洞并整理改写建议，请稍候。</p><div class="loading-lines"><i></i><i></i><i></i></div>
+      </div>
+      <div class="report-error panel" id="report-error" hidden><span class="error-illustration"><svg><use href="#i-alert"></use></svg></span><h2>复盘暂未生成</h2><p id="report-error-message"></p><div><button class="button primary" id="retry-report" type="button"><svg><use href="#i-refresh"></use></svg>重新生成复盘</button><button class="button secondary" id="back-interview" type="button">返回演练</button></div></div>
+      <div id="report-content" hidden>
+        <div class="report-topbar">
+          <div><p class="section-kicker">YOUR INTERVIEW REVIEW</p><h1 id="report-title">这场深挖，暴露了什么？</h1><p id="report-subtitle">基于真实问答与项目材料生成</p></div>
+          <button class="button secondary" id="export-report" type="button"><svg><use href="#i-download"></use></svg>导出 Markdown</button>
+        </div>
+        <div class="report-meta" id="report-meta"></div>
+        <div id="report-alerts"></div>
+        <div id="report-sections"></div>
+        <section class="feedback-panel" id="feedback-panel">
+          <div><span class="feedback-icon"><svg><use href="#i-message"></use></svg></span><div><h2>这场追问对你有帮助吗？</h2><p>一秒评价，用于改进后续问题质量。</p></div></div>
+          <div class="rating-buttons" id="rating-buttons"><button type="button" data-rating="很有收获">很有收获</button><button type="button" data-rating="问得一般">问得一般</button><button type="button" data-rating="有槽要吐">有槽要吐</button></div>
+          <textarea id="feedback-comment" rows="2" placeholder="可选：哪道题最有价值，或哪里问得不准？"></textarea>
+          <div class="feedback-actions"><span id="feedback-status" role="status"></span><button class="button secondary small" id="submit-feedback" type="button" disabled>提交评价</button></div>
+        </section>
+        <section class="next-project-panel"><div><p class="section-kicker">KEEP PRACTICING</p><h2>换一段经历，再经得起一次追问</h2><p>已解析的项目卡片会保留，本场对话与草稿将重置。</p></div><button class="button primary large" id="next-project" type="button">再深挖下一个项目<svg><use href="#i-arrow-right"></use></svg></button></section>
+        <footer class="report-footer">由 AI 模拟面试官生成，诊断与改写建议仅供参考</footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+  <noscript><div class="noscript">此页面需要启用 JavaScript 才能完成真实接口解析与流式面试。</div></noscript>
+  <script src="./app.js" defer></script>
+</body>
+</html>
