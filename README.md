@@ -2,7 +2,7 @@
 
 基于 PRD v1.3 实现的全栈 AI 模拟面试应用。上传或粘贴简历后，系统使用真实大模型切分项目经历，围绕候选人已确认的项目进行多轮追问，并生成证据绑定的结构化复盘。
 
-- 产品需求文档：[PRD v1.3](docs/prd_v1_3.html)
+- 产品需求文档：[PRD v2.1](docs/prd_v2_1.pdf)
 - 远程仓库：[Yenn0926/resume-deep-interview](https://github.com/Yenn0926/resume-deep-interview)
 - 默认访问口令：`INTERVIEW2026`，部署前应通过环境变量修改
 
@@ -56,7 +56,7 @@ resume-deep-interview/
 │   ├── styles.css
 │   └── app.js
 ├── docs/
-│   └── prd_v1_3.html               # 最新产品需求文档
+│   └── prd_v2_1.pdf                # 最新产品需求文档
 └── README.md
 ```
 
