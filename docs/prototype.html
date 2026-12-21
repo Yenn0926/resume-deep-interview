@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深面 · 原型图（桌面端与移动端）</title>
+<style>
+/* ===== 基础重置与文档外壳 ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --ink: #172033;
+  --ink-secondary: #4b596f;
+  --muted: #78859a;
+  --line: #e3e8ef;
+  --line-strong: #d3dce8;
+  --primary: #3157d5;
+  --primary-soft: #eef3ff;
+  --navy: #172b56;
+  --green: #158466;
+  --green-soft: #edf8f4;
+  --amber: #a86509;
+  --amber-soft: #fff8e9;
+  --red: #c34242;
+  --red-soft: #fff3f2;
+  --radius: 16px;
+}
+body {
+  padding: 44px 24px 100px;
+  background: #e8ecf3;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+h1, h2, h3, h4, strong, b { font-weight: 650; }
+
+/* ===== 文档标题 ===== */
+.doc-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 24px; border-bottom: 1px solid #d3dce8; padding-bottom: 26px; margin-bottom: 8px;
+}
+.doc-head h1 { font-size: 28px; letter-spacing: -.6px; }
+.doc-head .sub { color: #6b7a91; font-size: 12.5px; margin-top: 8px; }
+.doc-tags { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+.doc-tags span {
+  font-size: 10.5px; color: var(--ink-secondary); background: #fff;
+  border: 1px solid #dde3ec; border-radius: 999px; padding: 5px 11px;
+}
+
+/* ===== 区块标题 ===== */
+.block-title { display: flex; align-items: baseline; gap: 12px; margin: 44px 0 18px; }
+.block-title h2 { font-size: 18px; letter-spacing: -.3px; }
+.block-title small { color: #7b889c; font-size: 11.5px; }
+
+/* ===== 桌面浏览器外框 ===== */
+.browser {
+  background: #fff; border: 1px solid #cfd8e6; border-radius: 12px;
+  overflow: hidden; box-shadow: 0 18px 44px rgba(23, 43, 86, .10);
+}
+.browser-bar {
+  height: 36px; display: flex; align-items: center; gap: 7px;
+  padding: 0 13px; background: #f4f6fa; border-bottom: 1px solid #e2e8f1;
+}
+.b-dot { width: 9px; height: 9px; border-radius: 50%; background: #d3dae6; }
+.b-url {
+  flex: 1; margin-left: 12px; height: 21px; display: flex; align-items: center;
+  padding: 0 10px; background: #fff; border: 1px solid #e2e8f1;
+  border-radius: 6px; font-size: 10.5px; color: #8794a8;
+}
+.viewport {
+  height: 742px; overflow-x: auto; overflow-y: hidden; background: var(--bg);
+  position: relative; font-size: 13px;
+}
+/* 画板内按设计宽度排版，窗口过窄时仅画框内部横向滚动，不撑破整页 */
+.viewport > * { width: 100%; min-width: 1120px; }
+.screen-block { margin-bottom: 34px; }
+.screen-label {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  font-size: 12px; color: var(--ink-secondary);
+}
+.screen-label b {
+  display: inline-grid; place-items: center; width: 22px; height: 22px;
+  border-radius: 6px; background: var(--navy); color: #fff; font-size: 10px;
+}
+.screen-label span { color: #8b98ab; font-size: 11px; }
+.screen-note { font-size: 11px; color: #7b889c; margin-top: 9px; padding-left: 2px; }
+
+/* ===== 原型内部通用顶栏 ===== */
+.app-header {
+  height: 54px; background: #fff; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 26px;
+}
+.app-brand { display: flex; align-items: center; gap: 9px; }
+.app-brand .mark {
+  width: 29px; height: 29px; border-radius: 8px; background: var(--navy);
+  color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700;
+}
+.app-brand b { font-size: 15px; letter-spacing: 2px; display: block; line-height: 1.1; }
+.app-brand small { display: block; font-size: 6.5px; color: #93a0b4; letter-spacing: 1.2px; margin-top: 3px; }
+.app-right { display: flex; align-items: center; gap: 11px; font-size: 10.5px; color: #8b98ab; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px;
+  border-radius: 999px; background: var(--green-soft); color: var(--green);
+  border: 1px solid #d8eee6; font-size: 9.5px;
+}
+.pill i { width: 6px; height: 6px; border-radius: 50%; background: #24a77e; }
+.divider { width: 1px; height: 14px; background: var(--line); }
+
+/* ===== 原型内部步骤条 ===== */
+.app-steps {
+  background: #fff; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; padding: 10px 26px;
+}
+.step { display: flex; align-items: center; gap: 8px; flex: 1; position: relative; color: #9aa5b4; }
+.step::after {
+  content: ""; position: absolute; left: 29px; right: 12px; top: 12px;
+  height: 1px; background: #e6ebf2;
+}
+.step:last-child::after { display: none; }
+.step b {
+  width: 25px; height: 25px; flex: 0 0 25px; border-radius: 50%;
+  display: grid; place-items: center; background: #f1f4f8;
+  border: 1px solid #e1e6ed; font-size: 10px; position: relative; z-index: 1;
+}
+.step .t { position: relative; z-index: 1; background: #fff; padding-right: 12px; line-height: 1.35; }
+.step .t strong { display: block; font-size: 10.5px; color: inherit; }
+.step .t em { font-style: normal; font-size: 8.5px; color: #a2adbc; }
+.step.on { color: var(--primary); }
+.step.on b { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.step.done b { background: var(--green-soft); color: var(--green); border-color: #cfe8df; }
+
+/* ===== 01 口令门禁页 ===== */
+.gate { display: grid; grid-template-columns: 1.08fr .92fr; gap: 50px; padding: 44px 44px 0; }
+.eyebrow { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: #5b6b83; }
+.eyebrow::before { content: ""; width: 17px; height: 2px; background: var(--primary); border-radius: 2px; }
+.gate h1 { font-size: 32px; line-height: 1.36; margin-top: 13px; letter-spacing: -.6px; }
+.gate h1 em { font-style: normal; color: var(--primary); }
+.gate .lead { color: #5d6c83; font-size: 12.5px; margin-top: 13px; max-width: 430px; }
+.points { margin-top: 26px; display: flex; flex-direction: column; gap: 14px; }
+.point { display: flex; gap: 11px; align-items: flex-start; }
+.point .ico {
+  width: 31px; height: 31px; flex: 0 0 31px; border-radius: 9px; background: #fff;
+  border: 1px solid var(--line); display: grid; place-items: center;
+  color: var(--primary); font-size: 11px; font-weight: 700;
+}
+.point strong { font-size: 12px; display: block; }
+.point span { font-size: 10.5px; color: #7b889c; }
+.foot-note { margin-top: 26px; font-size: 10px; color: #8b98ab; }
+
+.auth {
+  background: #fff; border: 1px solid #e6ebf2; border-radius: 16px;
+  padding: 27px 28px; box-shadow: 0 18px 50px rgba(25, 43, 78, .08);
+  align-self: start;
+}
+.auth .lock {
+  width: 41px; height: 41px; border-radius: 12px; background: var(--primary-soft);
+  color: var(--primary); display: grid; place-items: center; font-size: 17px;
+}
+.kicker { font-size: 9px; letter-spacing: 1.7px; color: #9aa5b4; margin-top: 15px; }
+.auth h2 { font-size: 18px; margin-top: 4px; }
+.auth .desc { font-size: 11px; color: #7b889c; margin-top: 6px; }
+.field-label { display: block; font-size: 10.5px; font-weight: 600; margin: 17px 0 6px; }
+.input {
+  height: 41px; border: 1px solid #dbe2ec; border-radius: 9px; background: #fbfcfe;
+  display: flex; align-items: center; gap: 8px; padding: 0 12px;
+  color: #9aa5b4; font-size: 11.5px;
+}
+.btn {
+  height: 41px; border-radius: 9px; background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 12px; font-weight: 600; margin-top: 15px;
+}
+.hint-row { display: flex; justify-content: space-between; font-size: 9.5px; color: #8b98ab; margin-top: 8px; }
+.hint-row code { background: #f1f4f8; padding: 1px 5px; border-radius: 4px; color: var(--ink-secondary); }
+.privacy-line {
+  display: flex; gap: 7px; margin-top: 15px; padding-top: 13px;
+  border-top: 1px dashed #e6ebf2; font-size: 9.5px; color: #8b98ab; line-height: 1.6;
+}
+.privacy-line .shield { color: var(--green); font-size: 11px; }
+
+/* ===== 02 解析核对台 ===== */
+.setup { padding: 24px 30px 0; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.page-head h1 { font-size: 21px; letter-spacing: -.4px; }
+.page-head p { font-size: 11px; color: #7b889c; margin-top: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 9.5px;
+  color: var(--green); background: var(--green-soft); border: 1px solid #d8eee6;
+  border-radius: 999px; padding: 5px 10px; white-space: nowrap;
+}
+.panel {
+  background: #fff; border: 1px solid var(--line); border-radius: 13px;
+  padding: 15px 17px; box-shadow: 0 1px 2px rgba(21, 34, 58, .03);
+}
+.panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
+.panel-head .l { display: flex; gap: 9px; align-items: flex-start; }
+.idx { font-size: 9.5px; color: #9aa5b4; letter-spacing: 1px; margin-top: 2px; }
+.panel-head h2 { font-size: 13px; }
+.panel-head p { font-size: 10px; color: #8b98ab; }
+.tabs { display: flex; gap: 6px; }
+.tab { font-size: 10.5px; padding: 5px 11px; border-radius: 7px; background: #f4f6fa; color: #6b7a91; border: 1px solid transparent; }
+.tab.on { background: var(--primary-soft); color: var(--primary); border-color: #d8e2ff; font-weight: 600; }
+.drop {
+  border: 1.5px dashed #cfd8e6; border-radius: 11px; background: #fbfcfe;
+  padding: 22px; text-align: center;
+}
+.drop .up {
+  width: 37px; height: 37px; margin: 0 auto 9px; border-radius: 10px;
+  background: var(--primary-soft); color: var(--primary);
+  display: grid; place-items: center; font-size: 14px;
+}
+.drop h3 { font-size: 12px; }
+.drop h3 span { color: var(--primary); }
+.drop p { font-size: 10px; color: #94a0b2; margin-top: 4px; }
+.tags { display: flex; gap: 6px; justify-content: center; margin-top: 11px; }
+.tags span { font-size: 9px; color: #6b7a91; background: #f1f4f8; border-radius: 5px; padding: 3px 8px; }
+.cols { display: grid; grid-template-columns: 1.06fr .94fr; gap: 15px; margin-top: 15px; }
+.pj { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+.pj.on { border-color: var(--primary); background: #f7f9ff; box-shadow: 0 0 0 3px var(--primary-soft); }
+.pj .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pj strong { font-size: 11.5px; }
+.pj .badge { font-size: 8.5px; color: var(--green); background: var(--green-soft); border-radius: 4px; padding: 2px 6px; white-space: nowrap; }
+.pj p { font-size: 10px; color: #7b889c; margin-top: 4px; }
+.metric-row { display: flex; gap: 5px; margin-top: 7px; flex-wrap: wrap; }
+.metric { font-size: 9px; color: var(--primary); background: var(--primary-soft); border-radius: 5px; padding: 2px 7px; }
+.roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.role {
+  font-size: 10.5px; text-align: center; padding: 6px 3px; border: 1px solid var(--line);
+  border-radius: 7px; color: var(--ink-secondary); background: #fff;
+}
+.role.on { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.role.off { color: #b3bdcb; background: #f7f9fc; }
+.role.off small { display: block; font-size: 7.5px; color: #c3cbd7; }
+.mode { display: flex; gap: 9px; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; margin-top: 6px; }
+.mode.on { border-color: var(--primary); background: #f7f9ff; }
+.radio { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #cfd8e6; flex: 0 0 12px; margin-top: 3px; }
+.mode.on .radio { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px #fff; }
+.mode strong { font-size: 11px; display: block; }
+.mode small { font-size: 9px; color: #8b98ab; line-height: 1.5; display: block; }
+.mtag { margin-left: auto; font-size: 7.5px; letter-spacing: .6px; padding: 2px 6px; border-radius: 4px; height: fit-content; white-space: nowrap; }
+.mtag.c { background: var(--green-soft); color: var(--green); }
+.mtag.p { background: var(--red-soft); color: var(--red); }
+.confirm {
+  display: flex; gap: 8px; align-items: flex-start; margin-top: 11px; font-size: 9.5px;
+  color: #5d6c83; background: #fbfcfe; border: 1px solid #e9eef6;
+  border-radius: 8px; padding: 8px 10px; line-height: 1.5;
+}
+.check {
+  width: 13px; height: 13px; border-radius: 4px; background: var(--green);
+  color: #fff; font-size: 8px; display: grid; place-items: center; flex: 0 0 13px; margin-top: 1px;
+}
+.cta {
+  margin-top: 11px; height: 39px; border-radius: 9px; background: var(--primary);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  gap: 6px; font-size: 11.5px; font-weight: 600;
+}
+.cta-note { text-align: center; font-size: 9px; color: #94a0b2; margin-top: 6px; }
+
+/* ===== 03 多轮深挖页 ===== */
+.iv { padding: 14px 22px 0; }
+.iv-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px;
+}
+.iv-bar .l { display: flex; gap: 10px; align-items: center; }
+.iv-sym {
+  width: 32px; height: 32px; border-radius: 9px; background: var(--primary-soft);
+  color: var(--primary); display: grid; place-items: center; font-size: 13px;
+}
+.iv-bar .cap { font-size: 8.5px; color: #9aa5b4; }
+.iv-bar h3 { font-size: 12.5px; }
+.iv-bar .meta { display: flex; gap: 5px; margin-top: 3px; }
+.iv-bar .meta span { font-size: 8.5px; background: #f1f4f8; color: #6b7a91; border-radius: 4px; padding: 1px 6px; }
+.end-btn { font-size: 10px; color: var(--red); border: 1px solid #f0d9d7; background: #fff8f7; border-radius: 7px; padding: 6px 10px; }
+.iv-cols { display: grid; grid-template-columns: 1fr 262px; gap: 13px; margin-top: 13px; height: 618px; }
+.chat { background: #fff; border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; }
+.chat-head { padding: 9px 13px; border-bottom: 1px solid #eef2f7; display: flex; justify-content: space-between; align-items: center; }
+.chat-head h3 { font-size: 11.5px; }
+.chat-head p { font-size: 9px; color: #94a0b2; }
+.live { font-size: 8.5px; color: var(--red); background: var(--red-soft); border-radius: 999px; padding: 3px 8px; display: flex; align-items: center; gap: 4px; }
+.live i { width: 4px; height: 4px; border-radius: 50%; background: var(--red); }
+.msgs { flex: 1; padding: 13px; display: flex; flex-direction: column; gap: 11px; overflow: hidden; }
+.msg { max-width: 87%; }
+.msg .who { font-size: 8.5px; color: #94a0b2; margin-bottom: 3px; }
+.bubble { border-radius: 11px; padding: 9px 11px; font-size: 11px; line-height: 1.7; }
+.ai .bubble { background: #f4f6fa; border: 1px solid #e9eef6; }
+.me { align-self: flex-end; }
+.me .who { text-align: right; }
+.me .bubble { background: var(--primary); color: #fff; }
+.dimtag { display: inline-flex; font-size: 8px; color: var(--primary); background: var(--primary-soft); border-radius: 4px; padding: 1px 6px; margin-bottom: 4px; }
+.typing { display: flex; gap: 4px; align-items: center; font-size: 9.5px; color: #94a0b2; padding-left: 2px; }
+.typing i { width: 4px; height: 4px; border-radius: 50%; background: #b9c4d4; }
+.composer { border-top: 1px solid #eef2f7; padding: 9px 13px 11px; }
+.composer .box {
+  border: 1px solid #dbe2ec; border-radius: 9px; background: #fbfcfe;
+  padding: 8px 10px; font-size: 10.5px; color: #a2adbc; min-height: 50px; line-height: 1.6;
+}
+.composer .row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.composer .row span { font-size: 8.5px; color: #a2adbc; }
+.send { font-size: 10px; color: #fff; background: var(--primary); border-radius: 7px; padding: 6px 12px; font-weight: 600; }
+.side { display: flex; flex-direction: column; gap: 9px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 10px 11px; }
+.card h4 { font-size: 10px; display: flex; justify-content: space-between; align-items: center; }
+.card h4 .on2 { font-size: 8px; color: var(--green); display: flex; align-items: center; gap: 4px; }
+.card h4 .on2 i { width: 4px; height: 4px; border-radius: 50%; background: #24a77e; }
+.nums { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+.num { background: var(--surface-soft); border: 1px solid #eef2f7; border-radius: 8px; padding: 6px; text-align: center; }
+.num b { font-size: 16px; color: var(--navy); }
+.num b span { font-size: 8.5px; color: #a2adbc; font-weight: 400; }
+.num small { display: block; font-size: 8px; color: #94a0b2; }
+.dim-title { display: flex; justify-content: space-between; font-size: 9px; color: #6b7a91; margin-top: 10px; }
+.dim-title em { font-style: normal; font-size: 8px; color: #a2adbc; }
+.dims { margin-top: 7px; display: flex; flex-direction: column; gap: 7px; }
+.dim { display: flex; align-items: center; gap: 6px; font-size: 9.5px; color: #5d6c83; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: #dfe5ee; flex: 0 0 6px; }
+.dot.ok { background: #24a77e; }
+.dot.now { background: #e0a13a; box-shadow: 0 0 0 3px var(--amber-soft); }
+.dim .st { margin-left: auto; font-size: 8px; color: #a2adbc; }
+.dim.now { font-weight: 600; color: var(--ink); }
+.warn { background: var(--amber-soft); border: 1px solid #f3e4c4; border-radius: 11px; padding: 9px 11px; }
+.warn strong { font-size: 10px; color: var(--amber); display: flex; align-items: center; gap: 5px; }
+.warn p { font-size: 9px; color: #9a7b45; margin-top: 3px; line-height: 1.6; }
+.tips h4 { margin-bottom: 4px; }
+.tips li { font-size: 9px; color: #7b889c; margin-left: 12px; margin-top: 2px; line-height: 1.6; }
+
+/* ===== 04 复盘报告页 ===== */
+.rp { padding: 18px 30px 0; }
+.rp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+.rp-top h1 { font-size: 21px; letter-spacing: -.4px; }
+.rp-top .k { font-size: 8.5px; letter-spacing: 1.4px; color: #9aa5b4; }
+.rp-top p { font-size: 10px; color: #8b98ab; margin-top: 4px; }
+.export { font-size: 10.5px; border: 1px solid #dbe2ec; background: #fff; border-radius: 8px; padding: 7px 12px; color: var(--ink-secondary); white-space: nowrap; }
+.metas { display: flex; gap: 6px; margin-top: 11px; flex-wrap: wrap; }
+.metas span { font-size: 9px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; color: #5d6c83; }
+.alert { display: flex; gap: 9px; background: var(--amber-soft); border: 1px solid #f3e4c4; border-radius: 10px; padding: 9px 11px; margin-top: 11px; }
+.alert .ai {
+  width: 21px; height: 21px; flex: 0 0 21px; border-radius: 6px; background: #f7e7c6;
+  color: var(--amber); display: grid; place-items: center; font-size: 11px; font-weight: 700;
+}
+.alert strong { font-size: 10.5px; color: #8a5a08; }
+.alert p { font-size: 9.5px; color: #9a7b45; margin-top: 2px; line-height: 1.6; }
+.rp-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 12px; margin-top: 12px; }
+.rcard { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; }
+.rcard h3 { font-size: 11.5px; display: flex; align-items: center; gap: 7px; }
+.rcard h3 .n {
+  width: 17px; height: 17px; border-radius: 5px; background: var(--primary-soft);
+  color: var(--primary); font-size: 8.5px; display: grid; place-items: center;
+}
+.score-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+.score-row b { font-size: 9.5px; width: 62px; color: var(--ink-secondary); font-weight: 500; flex: 0 0 62px; }
+.bar { flex: 1; height: 5px; background: #eef2f7; border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--primary); border-radius: 3px; }
+.score-row em { font-style: normal; font-size: 8.5px; color: #94a0b2; width: 46px; text-align: right; flex: 0 0 46px; }
+.quote {
+  font-size: 9.5px; color: #6b7a91; background: var(--surface-soft);
+  border-left: 2px solid #cfd8e6; padding: 6px 8px; margin-top: 8px;
+  border-radius: 0 5px 5px 0; line-height: 1.6;
+}
+.quote b { color: var(--red); font-weight: 600; }
+.fix { display: flex; gap: 7px; font-size: 9.5px; color: #5d6c83; margin-top: 7px; line-height: 1.6; }
+.fix b { color: var(--primary); flex: 0 0 auto; font-weight: 600; }
+.fb {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 11px 14px; margin-top: 12px;
+}
+.fb h3 { font-size: 11px; }
+.fb p { font-size: 9px; color: #8b98ab; }
+.rates { display: flex; gap: 5px; }
+.rates span { font-size: 9.5px; border: 1px solid #dbe2ec; border-radius: 6px; padding: 5px 10px; color: var(--ink-secondary); white-space: nowrap; }
+.next {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  background: var(--navy); color: #fff; border-radius: 12px;
+  padding: 13px 16px; margin-top: 12px;
+}
+.next .k { font-size: 8px; letter-spacing: 1.3px; color: #8fa3c8; }
+.next h3 { font-size: 11.5px; margin-top: 2px; }
+.next p { font-size: 9px; color: #a9b7d1; margin-top: 2px; }
+.next .b { font-size: 10px; background: #fff; color: var(--navy); border-radius: 7px; padding: 7px 12px; font-weight: 650; white-space: nowrap; }
+
+/* ===== 手机端 ===== */
+.phones { display: grid; grid-template-columns: repeat(2, 390px); gap: 34px 40px; }
+.phone-block { display: flex; flex-direction: column; }
+.phone {
+  width: 390px; height: 790px; background: #0e1525; border-radius: 42px;
+  padding: 9px; box-shadow: 0 24px 60px rgba(20, 35, 60, .24); position: relative;
+}
+.phone-in {
+  width: 100%; height: 100%; background: var(--bg); border-radius: 34px;
+  overflow: hidden; position: relative; display: flex; flex-direction: column;
+}
+.notch {
+  position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+  width: 78px; height: 19px; background: #0e1525; border-radius: 11px; z-index: 9;
+}
+.statusbar {
+  height: 40px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px; font-size: 11px; font-weight: 650; color: var(--ink);
+  background: #fff; flex: 0 0 40px; position: relative; z-index: 8;
+}
+.statusbar .sig { display: flex; align-items: center; gap: 4px; font-size: 9px; color: var(--ink-secondary); }
+.statusbar .bat { width: 18px; height: 9px; border: 1px solid var(--ink-secondary); border-radius: 2px; position: relative; }
+.statusbar .bat::after { content: ""; position: absolute; inset: 1px; right: 4px; background: var(--ink-secondary); border-radius: 1px; }
+.m-header {
+  height: 44px; background: #fff; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 16px; flex: 0 0 44px;
+}
+.m-brand { display: flex; align-items: center; gap: 7px; }
+.m-brand .mark {
+  width: 25px; height: 25px; border-radius: 7px; background: var(--navy); color: #fff;
+  display: grid; place-items: center; font-size: 10px; font-weight: 700;
+}
+.m-brand b { font-size: 13px; letter-spacing: 1.6px; }
+.m-header .r { font-size: 9px; color: #94a0b2; }
+.m-body { flex: 1; overflow: hidden; padding: 14px 15px 0; }
+.m-dots { display: flex; gap: 5px; align-items: center; }
+.m-dots i { width: 18px; height: 3px; border-radius: 2px; background: #e1e6ed; }
+.m-dots i.on { background: var(--primary); width: 26px; }
+.m-eyebrow { font-size: 9.5px; color: #5b6b83; display: flex; align-items: center; gap: 6px; }
+.m-eyebrow::before { content: ""; width: 13px; height: 2px; background: var(--primary); border-radius: 2px; }
+.m-title { font-size: 24px; line-height: 1.38; margin-top: 9px; letter-spacing: -.5px; }
+.m-title em { font-style: normal; color: var(--primary); }
+.m-lead { font-size: 11px; color: #5d6c83; margin-top: 9px; line-height: 1.7; }
+.m-points { margin-top: 18px; display: flex; flex-direction: column; gap: 11px; }
+.m-point { display: flex; gap: 9px; align-items: flex-start; }
+.m-point .ico {
+  width: 27px; height: 27px; flex: 0 0 27px; border-radius: 8px; background: #fff;
+  border: 1px solid var(--line); display: grid; place-items: center;
+  color: var(--primary); font-size: 10px; font-weight: 700;
+}
+.m-point strong { font-size: 11px; display: block; }
+.m-point span { font-size: 9.5px; color: #7b889c; }
+.m-auth {
+  background: #fff; border: 1px solid #e6ebf2; border-radius: 15px;
+  padding: 18px 17px; box-shadow: 0 14px 34px rgba(25, 43, 78, .08); margin-top: 16px;
+}
+.m-auth .lock {
+  width: 35px; height: 35px; border-radius: 10px; background: var(--primary-soft);
+  color: var(--primary); display: grid; place-items: center; font-size: 15px;
+}
+.m-auth h2 { font-size: 15px; margin-top: 8px; }
+.m-auth .desc { font-size: 9.5px; color: #7b889c; margin-top: 4px; }
+.m-auth .field-label { margin: 12px 0 5px; font-size: 9.5px; }
+.m-auth .input { height: 37px; font-size: 10.5px; }
+.m-auth .btn { height: 38px; margin-top: 12px; font-size: 11px; }
+.m-auth .hint-row { font-size: 8.5px; margin-top: 6px; }
+.m-privacy { display: flex; gap: 6px; font-size: 8.5px; color: #8b98ab; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e6ebf2; line-height: 1.6; }
+
+/* 手机设置页 */
+.m-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.m-head h1 { font-size: 17px; letter-spacing: -.3px; }
+.m-head p { font-size: 9.5px; color: #7b889c; margin-top: 4px; line-height: 1.6; }
+.m-panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 11px; }
+.m-panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.m-panel-head h2 { font-size: 11.5px; }
+.m-panel-head span { font-size: 8.5px; color: #9aa5b4; }
+.m-tabs { display: flex; gap: 5px; margin-bottom: 8px; }
+.m-tab { font-size: 9.5px; padding: 4px 10px; border-radius: 6px; background: #f4f6fa; color: #6b7a91; }
+.m-tab.on { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.m-drop {
+  border: 1.5px dashed #cfd8e6; border-radius: 10px; background: #fbfcfe;
+  padding: 15px 10px; text-align: center;
+}
+.m-drop .up {
+  width: 32px; height: 32px; margin: 0 auto 7px; border-radius: 9px;
+  background: var(--primary-soft); color: var(--primary);
+  display: grid; place-items: center; font-size: 13px;
+}
+.m-drop h3 { font-size: 10.5px; }
+.m-drop h3 span { color: var(--primary); }
+.m-drop p { font-size: 8.5px; color: #94a0b2; margin-top: 3px; }
+.m-pj { border: 1px solid var(--primary); background: #f7f9ff; border-radius: 9px; padding: 9px 10px; margin-top: 9px; }
+.m-pj .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.m-pj strong { font-size: 10.5px; }
+.m-pj .badge { font-size: 7.5px; color: var(--green); background: var(--green-soft); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+.m-pj p { font-size: 8.5px; color: #7b889c; margin-top: 3px; line-height: 1.6; }
+.m-roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.m-role { font-size: 9px; text-align: center; padding: 5px 2px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink-secondary); background: #fff; }
+.m-role.on { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.m-role.off { color: #bdc6d2; background: #f7f9fc; }
+.m-mode { display: flex; gap: 7px; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; margin-top: 5px; }
+.m-mode.on { border-color: var(--primary); background: #f7f9ff; }
+.m-mode .radio { width: 11px; height: 11px; flex: 0 0 11px; margin-top: 3px; }
+.m-mode strong { font-size: 10px; display: block; }
+.m-mode small { font-size: 8px; color: #8b98ab; display: block; line-height: 1.5; }
+.m-mode.on .radio { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px #fff; }
+.m-confirm { display: flex; gap: 6px; font-size: 8.5px; color: #5d6c83; background: #fbfcfe; border: 1px solid #e9eef6; border-radius: 7px; padding: 7px 8px; margin-top: 9px; line-height: 1.55; }
+.m-cta {
+  margin: 12px 15px 0; height: 40px; border-radius: 10px; background: var(--primary);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  gap: 6px; font-size: 11.5px; font-weight: 600; flex: 0 0 40px;
+}
+.m-cta-note { text-align: center; font-size: 8.5px; color: #94a0b2; padding: 5px 0 12px; }
+
+/* 手机面试页 */
+.m-iv-top {
+  height: 46px; background: #fff; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px; padding: 0 13px; flex: 0 0 46px;
+}
+.m-back { font-size: 13px; color: #6b7a91; }
+.m-iv-top .t { flex: 1; min-width: 0; }
+.m-iv-top .t b { font-size: 11.5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-iv-top .t span { font-size: 8px; color: #94a0b2; }
+.m-end { font-size: 8.5px; color: var(--red); border: 1px solid #f0d9d7; background: #fff8f7; border-radius: 6px; padding: 4px 7px; white-space: nowrap; }
+.m-chat { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; background: var(--bg); }
+.m-msg { max-width: 90%; }
+.m-msg .who { font-size: 8px; color: #94a0b2; margin-bottom: 3px; }
+.m-bubble { border-radius: 10px; padding: 8px 10px; font-size: 10.5px; line-height: 1.7; }
+.m-ai .m-bubble { background: #fff; border: 1px solid #e9eef6; }
+.m-me { align-self: flex-end; }
+.m-me .who { text-align: right; }
+.m-me .m-bubble { background: var(--primary); color: #fff; }
+.m-meta-strip {
+  display: flex; gap: 5px; padding: 7px 12px; background: #fff;
+  border-bottom: 1px solid #eef2f7; flex: 0 0 auto;
+}
+.m-meta-strip span { font-size: 8px; background: #f1f4f8; color: #6b7a91; border-radius: 4px; padding: 2px 6px; }
+.m-meta-strip .warn-chip { background: var(--amber-soft); color: var(--amber); }
+.m-composer {
+  background: #fff; border-top: 1px solid #eef2f7; padding: 9px 12px 20px; flex: 0 0 auto;
+}
+.m-composer .box {
+  border: 1px solid #dbe2ec; border-radius: 9px; background: #fbfcfe;
+  padding: 8px 10px; font-size: 10px; color: #a2adbc; min-height: 44px; line-height: 1.6;
+}
+.m-composer .row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.m-composer .row span { font-size: 8px; color: #a2adbc; }
+.m-composer .send { font-size: 9.5px; padding: 5px 11px; }
+.home-bar { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); width: 110px; height: 4px; border-radius: 2px; background: #172033; opacity: .22; }
+
+/* 手机报告页 */
+.m-rp { flex: 1; overflow: hidden; padding: 14px 14px 0; }
+.m-rp h1 { font-size: 17px; letter-spacing: -.3px; }
+.m-rp .sub { font-size: 9px; color: #8b98ab; margin-top: 3px; }
+.m-rp .export { font-size: 9px; padding: 5px 9px; border-radius: 6px; }
+.m-metas { display: flex; gap: 5px; margin-top: 9px; flex-wrap: wrap; }
+.m-metas span { font-size: 8px; background: #fff; border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; color: #5d6c83; }
+.m-alert { display: flex; gap: 7px; background: var(--amber-soft); border: 1px solid #f3e4c4; border-radius: 9px; padding: 8px 9px; margin-top: 9px; }
+.m-alert .ai {
+  width: 18px; height: 18px; flex: 0 0 18px; border-radius: 5px;
+  background: #f7e7c6; color: var(--amber); display: grid; place-items: center;
+  font-size: 9px; font-weight: 700;
+}
+.m-alert strong { font-size: 9.5px; color: #8a5a08; }
+.m-alert p { font-size: 8.5px; color: #9a7b45; margin-top: 1px; line-height: 1.55; }
+.m-rcard { background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 11px 12px; margin-top: 9px; }
+.m-rcard h3 { font-size: 10.5px; display: flex; align-items: center; gap: 6px; }
+.m-rcard h3 .n {
+  width: 15px; height: 15px; border-radius: 4px; background: var(--primary-soft);
+  color: var(--primary); font-size: 8px; display: grid; place-items: center;
+}
+.m-score { display: flex; align-items: center; gap: 7px; margin-top: 8px; }
+.m-score b { font-size: 8.5px; width: 55px; flex: 0 0 55px; color: var(--ink-secondary); font-weight: 500; }
+.m-score em { font-style: normal; font-size: 8px; color: #94a0b2; width: 40px; flex: 0 0 40px; text-align: right; }
+.m-quote { font-size: 8.5px; color: #6b7a91; background: var(--surface-soft); border-left: 2px solid #cfd8e6; padding: 6px 7px; margin-top: 7px; border-radius: 0 4px 4px 0; line-height: 1.55; }
+.m-quote b { color: var(--red); }
+.m-fb { background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 10px 11px; margin-top: 9px; }
+.m-fb h3 { font-size: 10px; }
+.m-fb p { font-size: 8px; color: #8b98ab; margin-top: 2px; }
+.m-rates { display: flex; gap: 4px; margin-top: 7px; }
+.m-rates span { font-size: 8.5px; border: 1px solid #dbe2ec; border-radius: 5px; padding: 4px 8px; color: var(--ink-secondary); }
+.m-next { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--navy); color: #fff; border-radius: 11px; padding: 11px 12px; margin-top: 9px; }
+.m-next h3 { font-size: 9.5px; }
+.m-next p { font-size: 8px; color: #a9b7d1; margin-top: 2px; }
+.m-next .b { font-size: 8.5px; background: #fff; color: var(--navy); border-radius: 6px; padding: 5px 9px; font-weight: 650; white-space: nowrap; }
+
+/* ===== 说明卡 ===== */
+.legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+.legend div { background: #fff; border: 1px solid #dde3ec; border-radius: 10px; padding: 13px 14px; }
+.legend strong { font-size: 11.5px; display: block; }
+.legend p { font-size: 10.5px; color: #7b889c; margin-top: 3px; line-height: 1.6; }
+footer.doc-foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid #d3dce8; font-size: 10.5px; color: #8b98ab; }
+
+/* ===== 窄窗口适配：整体不产生横向溢出 ===== */
+@media (max-width: 1240px) {
+  body { padding: 32px 18px 72px; }
+}
+@media (max-width: 900px) {
+  body { padding: 24px 12px 56px; }
+  .doc-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .doc-tags { justify-content: flex-start; }
+  .legend { grid-template-columns: repeat(2, 1fr); }
+  .phones { grid-template-columns: 390px; justify-content: center; gap: 28px; }
+  .block-title { flex-direction: column; align-items: flex-start; gap: 3px; margin: 34px 0 14px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc-head">
+    <div>
+      <h1>深面 · 原型图集</h1>
+      <p class="sub">依据当前已实现的前端界面绘制，覆盖桌面端 Web 与手机端 H5 四个核心页面</p>
+    </div>
+    <div class="doc-tags">
+      <span>桌面端 1440 宽</span>
+      <span>移动端 390 宽</span>
+      <span>四步主流程</span>
+      <span>非交互静态稿</span>
+    </div>
+  </header>
+
+  <div class="legend">
+    <div><strong>01 口令门禁</strong><p>口令验证、匿名访客标识、隐私承诺，降低首次进入门槛。</p></div>
+    <div><strong>02 解析核对台</strong><p>上传或粘贴材料，切块结果必须人工核对并确认后才能开练。</p></div>
+    <div><strong>03 项目深挖</strong><p>四维连续追问，右侧实时展示有效轮次、总请求与矛盾提示。</p></div>
+    <div><strong>04 结构化复盘</strong><p>证据化诊断、改写建议、反馈评价与再练入口。</p></div>
+  </div>
+
+  <!-- ==================== 桌面端 ==================== -->
+  <div class="block-title">
+    <h2>桌面端 Web</h2>
+    <small>主内容区 1240px，顶部固定品牌栏与四步进度条</small>
+  </div>
+
+  <!-- 桌面 01 -->
+  <article class="screen-block">
+    <div class="screen-label"><b>01</b>口令门禁页<span>进入后的第一个触点，左右分栏说明价值与完成验证</span></div>
+    <div class="browser">
+      <div class="browser-bar">
+        <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+        <div class="b-url">127.0.0.1:8000</div>
+      </div>
+      <div class="viewport">
+        <div class="app-header">
+          <div class="app-brand">
+            <span class="mark">深</span>
+            <span><b>深面</b><small>DEEP INTERVIEW</small></span>
+          </div>
+          <div class="app-right">
+            <span class="pill"><i></i>服务正常</span>
+            <span class="divider"></span>
+            <span>不替你说得更好，只帮你准备得更真</span>
+          </div>
+        </div>
+        <div class="app-steps">
+          <div class="step on"><b>1</b><span class="t"><strong>验证口令</strong><em>匿名进入</em></span></div>
+          <div class="step"><b>2</b><span class="t"><strong>核对经历</strong><em>解析与配置</em></span></div>
+          <div class="step"><b>3</b><span class="t"><strong>项目深挖</strong><em>最多 6 轮</em></span></div>
+          <div class="step"><b>4</b><span class="t"><strong>结构化复盘</strong><em>带走改写</em></span></div>
+        </div>
+        <div class="gate">
+          <div>
+            <div class="eyebrow">只围绕你的真实项目发问</div>
+            <h1>把简历里的每一句，<br><em>问到经得起推敲。</em></h1>
+            <p class="lead">不是通用题库，也不替你编造答案。选择一段项目经历，经历一场有依据、有追问、有复盘的模拟面试。</p>
+            <div class="points">
+              <div class="point"><span class="ico">锚</span><span><strong>锚定简历原文</strong><span>每个问题都来自你选中的项目</span></span></div>
+              <div class="point"><span class="ico">四</span><span><strong>四维连续深挖</strong><span>指标、贡献、权衡与复盘归因</span></span></div>
+              <div class="point"><span class="ico">证</span><span><strong>证据化复盘</strong><span>指出具体缺口，给出填空式改写</span></span></div>
+            </div>
+            <div class="foot-note">无需注册 · 原文件不留存 · 匿名访客标识</div>
+          </div>
+          <div class="auth">
+            <div class="lock">锁</div>
+            <div class="kicker">WELCOME BACK</div>
+            <h2>输入口令，开始演练</h2>
+            <p class="desc">口令用于控制内测访问，不会要求你注册账号。</p>
+            <label class="field-label">访问口令</label>
+            <div class="input">请输入访问口令</div>
+            <div class="hint-row"><span>默认体验口令：<code>INTERVIEW2026</code></span><span>一键填入</span></div>
+            <div class="btn">进入演练 →</div>
+            <div class="privacy-line"><span class="shield">盾</span><span>我们将在本机生成匿名访客标识，用于恢复你的演练进度。不会保存上传的简历原文件。</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="screen-note">关键约束：口令错误时在输入框下方内联提示，不跳转页面；未通过口令无法访问其余三步。</p>
+  </article>
+
+  <!-- 桌面 02 -->
+  <article class="screen-block">
+    <div class="screen-label"><b>02</b>解析核对台<span>材料上传、项目卡片核对、岗位与模式配置在同一屏完成</span></div>
+    <div class="browser">
+      <div class="browser-bar">
+        <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+        <div class="b-url">127.0.0.1:8000</div>
+      </div>
+      <div class="viewport">
+        <div class="app-header">
+          <div class="app-brand">
+            <span class="mark">深</span>
+            <span><b>深面</b><small>DEEP INTERVIEW</small></span>
+          </div>
+          <div class="app-right">
+            <span class="pill"><i></i>服务正常</span>
+            <span class="divider"></span>
+            <span>不替你说得更好，只帮你准备得更真</span>
+          </div>
+        </div>
+        <div class="app-steps">
+          <div class="step done"><b>✓</b><span class="t"><strong>验证口令</strong><em>匿名进入</em></span></div>
+          <div class="step on"><b>2</b><span class="t"><strong>核对经历</strong><em>解析与配置</em></span></div>
+          <div class="step"><b>3</b><span class="t"><strong>项目深挖</strong><em>最多 6 轮</em></span></div>
+          <div class="step"><b>4</b><span class="t"><strong>结构化复盘</strong><em>带走改写</em></span></div>
+        </div>
+        <div class="setup">
+          <div class="page-head">
+            <div>
+              <div class="kicker" style="margin:0 0 3px;">PREPARE YOUR STORY</div>
+              <h1>先选择一段值得深挖的经历</h1>
+              <p>上传整份简历，或直接粘贴一段项目。AI 切块后，仍需由你核对事实与项目边界。</p>
+            </div>
+            <span class="chip">盾 内存解析 · 自动脱敏</span>
+          </div>
+
+          <div class="panel" style="margin-top:13px;">
+            <div class="panel-head">
+              <div class="l"><span class="idx">01</span><div><h2>提供项目材料</h2><p>支持 PDF、DOCX、TXT，单个文件不超过 10MB</p></div></div>
+              <div class="tabs"><span class="tab on">上传简历</span><span class="tab">粘贴文本</span></div>
+            </div>
+            <div class="drop">
+              <div class="up">↑</div>
+              <h3>拖拽简历到这里，或 <span>选择本地文件</span></h3>
+              <p>PDF / DOCX / TXT · 最大 10MB</p>
+              <div class="tags"><span>双栏 PDF</span><span>实习与项目经历</span><span>校园与科研实践</span></div>
+            </div>
+          </div>
+
+          <div class="cols">
+            <div class="panel">
+              <div class="panel-head">
+                <div class="l"><span class="idx">02</span><div><h2>核对项目卡片</h2><p>选择一张卡片，确认时间、职责与成果</p></div></div>
+                <span class="badge" style="font-size:8.5px;color:#158466;background:#edf8f4;border-radius:4px;padding:2px 6px;">可编辑</span>
+              </div>
+              <div class="pj on">
+                <div class="top"><strong>校园小程序增长项目</strong><span class="badge">项目负责人</span></div>
+                <p>2024.09 - 2025.01 · 负责校园渠道拉新与留存活动设计</p>
+                <div class="metric-row"><span class="metric">新增用户 +20%</span><span class="metric">次日留存 +5%</span></div>
+              </div>
+              <div class="pj">
+                <div class="top"><strong>电商运营实习</strong><span class="badge">运营实习生</span></div>
+                <p>2024.03 - 2024.08 · 负责类目活动报名与站内投放复盘</p>
+                <div class="metric-row"><span class="metric">GMV +8%</span><span class="metric">转化率 2.1% → 2.4%</span></div>
+              </div>
+              <div style="font-size:9px;color:#94a0b2;margin-top:2px;">切分不准确？改为粘贴单段项目</div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div class="l"><span class="idx">03</span><div><h2>配置这场演练</h2><p>岗位决定追问侧重点</p></div></div>
+              </div>
+              <div style="font-size:10px;font-weight:600;margin-bottom:6px;">目标岗位</div>
+              <div class="roles">
+                <span class="role on">产品</span><span class="role">运营</span><span class="role">商分</span><span class="role">管培生</span>
+                <span class="role off">研发<small>敬请期待</small></span><span class="role off">业务<small>敬请期待</small></span><span class="role off">职能<small>敬请期待</small></span><span class="role off">—</span>
+              </div>
+              <div style="font-size:10px;font-weight:600;margin:11px 0 5px;">面试风格</div>
+              <div class="mode on">
+                <span class="radio"></span>
+                <span><strong>温和教练模式</strong><small>语气平缓；答不上来时给一句拆解思路提示，不代编答案。</small></span>
+                <span class="mtag c">COACH</span>
+              </div>
+              <div class="mode">
+                <span class="radio"></span>
+                <span><strong>实战压力面模式</strong><small>直戳硬伤、不给台阶；绕开问题或只说团队时直接追问。</small></span>
+                <span class="mtag p">PRESSURE</span>
+              </div>
+              <div class="confirm">
+                <span class="check">✓</span>
+                <span>我已人工核对选中卡片，确认项目边界与内容准确，未混入无关经历。</span>
+              </div>
+              <div class="cta">开始项目深挖 →</div>
+              <div class="cta-note">将发送当前编辑后的项目内容 · 最多 6 轮有效问答</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="screen-note">关键约束：未勾选人工确认时开始按钮保持禁用；识别到疑似指令注入时，在标题下方显示隔离提示。</p>
+  </article>
+
+  <!-- 桌面 03 -->
+  <article class="screen-block">
+    <div class="screen-label"><b>03</b>多轮深挖页<span>左侧对话承载追问，右侧状态卡展示后端真实计数</span></div>
+    <div class="browser">
+      <div class="browser-bar">
+        <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+        <div class="b-url">127.0.0.1:8000</div>
+      </div>
+      <div class="viewport">
+        <div class="app-header">
+          <div class="app-brand">
+            <span class="mark">深</span>
+            <span><b>深面</b><small>DEEP INTERVIEW</small></span>
+          </div>
+          <div class="app-right">
+            <span class="pill"><i></i>服务正常</span>
+            <span class="divider"></span>
+            <span>不替你说得更好，只帮你准备得更真</span>
+          </div>
+        </div>
+        <div class="iv">
+          <div class="iv-bar">
+            <div class="l">
+              <span class="iv-sym">包</span>
+              <div>
+                <div class="cap">正在深挖</div>
+                <h3>校园小程序增长项目</h3>
+                <div class="meta"><span>产品</span><span>温和教练</span></div>
+              </div>
+            </div>
+            <span class="end-btn">提前结束并生成复盘</span>
+          </div>
+
+          <div class="iv-cols">
+            <div class="chat">
+              <div class="chat-head">
+                <div><h3>项目经历深挖</h3><p>所有追问均锚定你确认的项目原文</p></div>
+                <span class="live"><i></i>实时面试</span>
+              </div>
+              <div class="msgs">
+                <div class="msg ai">
+                  <div class="who">面试官</div>
+                  <div class="bubble"><span class="dimtag">指标口径</span>你提到新增用户提升了 20%，这个 20% 的统计周期和比较基线分别是什么？</div>
+                </div>
+                <div class="msg me">
+                  <div class="who">我</div>
+                  <div class="bubble">活动上线前日均新增 120 人，上线一个月后稳定在 144 人左右，按自然周均值算的。</div>
+                </div>
+                <div class="msg ai">
+                  <div class="who">面试官</div>
+                  <div class="bubble"><span class="dimtag">个人贡献</span>这 144 人里，有多少来自你负责的校园渠道？有没有排除自然增长的部分？</div>
+                </div>
+                <div class="typing"><i></i><i></i><i></i>面试官正在组织追问</div>
+              </div>
+              <div class="composer">
+                <div class="box">结合真实经历作答。建议交代背景、你的具体动作、结果数据与依据……</div>
+                <div class="row"><span>Enter 发送 · Shift + Enter 换行</span><span class="send">发送回答</span></div>
+              </div>
+            </div>
+
+            <div class="side">
+              <div class="card">
+                <h4>演练进度<span class="on2"><i></i>进行中</span></h4>
+                <div class="nums">
+                  <div class="num"><b>3<span> / 6</span></b><small>有效轮次</small></div>
+                  <div class="num"><b>5<span> / 12</span></b><small>总请求</small></div>
+                </div>
+                <div class="dim-title"><span>四维审查清单</span><em>后端实时更新</em></div>
+                <div class="dims">
+                  <div class="dim"><span class="dot ok"></span>指标与结果<span class="st">已覆盖</span></div>
+                  <div class="dim now"><span class="dot now"></span>个人贡献<span class="st">追问中</span></div>
+                  <div class="dim"><span class="dot"></span>方案权衡<span class="st">待开始</span></div>
+                  <div class="dim"><span class="dot"></span>复盘归因<span class="st">待开始</span></div>
+                </div>
+              </div>
+              <div class="warn">
+                <strong>! 检测到事实矛盾</strong>
+                <p>简历写 20%，回答提到有效新增约 5%。面试官将优先核实数据口径。</p>
+              </div>
+              <div class="card tips">
+                <h4>高质量回答提示</h4>
+                <ul>
+                  <li>先说你本人做了什么，再说团队协作</li>
+                  <li>数据带上口径、周期与比较基线</li>
+                  <li>不确定的数据不要编，可说明估算方法</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="screen-note">关键约束：轮次与请求数只展示后端返回值；流式失败时在对话区顶部出现重试条，同一消息 ID 重试不重复计轮。</p>
+  </article>
+
+  <!-- 桌面 04 -->
+  <article class="screen-block">
+    <div class="screen-label"><b>04</b>结构化复盘页<span>四维证据审查、核心漏洞、改写建议与反馈带走</span></div>
+    <div class="browser">
+      <div class="browser-bar">
+        <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+        <div class="b-url">127.0.0.1:8000</div>
+      </div>
+      <div class="viewport">
+        <div class="app-header">
+          <div class="app-brand">
+            <span class="mark">深</span>
+            <span><b>深面</b><small>DEEP INTERVIEW</small></span>
+          </div>
+          <div class="app-right">
+            <span class="pill"><i></i>服务正常</span>
+            <span class="divider"></span>
+            <span>不替你说得更好，只帮你准备得更真</span>
+          </div>
+        </div>
+        <div class="rp">
+          <div class="rp-top">
+            <div>
+              <div class="k">YOUR INTERVIEW REVIEW</div>
+              <h1>这场深挖，暴露了什么？</h1>
+              <p>基于真实问答与项目材料生成</p>
+            </div>
+            <span class="export">↓ 导出 Markdown</span>
+          </div>
+          <div class="metas">
+            <span>岗位 产品经理</span><span>模式 温和教练</span><span>有效轮次 6 / 6</span><span>总请求 8 / 12</span><span>用时 14 分钟</span>
+          </div>
+          <div class="alert">
+            <span class="ai">!</span>
+            <div>
+              <strong>事实矛盾预警</strong>
+              <p>简历写“新增用户 +20%”，第 2 轮回答提到“实际有效新增只有 5%”。建议统一口径后再对外表述。</p>
+            </div>
+          </div>
+          <div class="rp-grid">
+            <div class="rcard">
+              <h3><span class="n">1</span>四维证据审查</h3>
+              <div class="score-row"><b>指标与结果</b><span class="bar"><i style="width:78%"></i></span><em>较好</em></div>
+              <div class="score-row"><b>个人贡献</b><span class="bar"><i style="width:52%"></i></span><em>偏弱</em></div>
+              <div class="score-row"><b>方案权衡</b><span class="bar"><i style="width:34%"></i></span><em>缺失</em></div>
+              <div class="score-row"><b>复盘归因</b><span class="bar"><i style="width:61%"></i></span><em>一般</em></div>
+              <div class="quote">原句：<b>“我们团队做了一个裂变活动”</b> —— 全轮未说明你本人负责的具体动作与决策。</div>
+            </div>
+            <div class="rcard">
+              <h3><span class="n">2</span>核心漏洞</h3>
+              <div class="quote">“20% 的增长里，自然增长与渠道贡献没有拆开，面试官连问两轮仍未得到拆分口径。”</div>
+              <div class="fix"><b>建议</b><span>补充活动前后同期对比组，说明剔除自然增长的方法。</span></div>
+              <div class="fix"><b>建议</b><span>明确你负责的渠道占比，用绝对值而非仅用百分比。</span></div>
+            </div>
+          </div>
+          <div class="rp-grid">
+            <div class="rcard">
+              <h3><span class="n">3</span>改写建议</h3>
+              <div class="quote" style="border-left-color:#3157d5;">负责校园小程序拉新：设计 3 场院系裂变活动，独立完成渠道排期与激励规则；活动期日均新增从 120 提升至 144，我负责的校园渠道贡献其中约 60%，其余为自然增长。</div>
+            </div>
+            <div class="rcard">
+              <h3><span class="n">4</span>下一步准备</h3>
+              <div class="fix"><b>01</b><span>准备一组可复述的原始数据与统计口径。</span></div>
+              <div class="fix"><b>02</b><span>补充一次失败方案及放弃原因，体现权衡。</span></div>
+              <div class="fix"><b>03</b><span>用 STAR 结构压缩到 90 秒内讲完。</span></div>
+            </div>
+          </div>
+          <div class="fb">
+            <div><h3>这场追问对你有帮助吗？</h3><p>一秒评价，用于改进后续问题质量。</p></div>
+            <div class="rates"><span>很有收获</span><span>问得一般</span><span>有槽要吐</span></div>
+          </div>
+          <div class="next">
+            <div><div class="k">KEEP PRACTICING</div><h3>换一段经历，再经得起一次追问</h3><p>已解析的项目卡片会保留，本场对话与草稿将重置。</p></div>
+            <span class="b">再深挖下一个项目 →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="screen-note">关键约束：报告中的引用必须来自真实回答原文；模型结构化失败时降级为纯文本诊断，不生成虚构评分。</p>
+  </article>
+
+  <!-- ==================== 手机端 ==================== -->
+  <div class="block-title">
+    <h2>手机端 H5</h2>
+    <small>390px 宽单列布局，底部固定主操作，聊天区独立滚动</small>
+  </div>
+
+  <div class="phones">
+
+    <!-- 手机 01 -->
+    <div class="phone-block">
+      <div class="screen-label"><b>01</b>口令门禁<span>价值说明压缩，表单优先露出</span></div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="phone-in">
+          <div class="statusbar"><span>9:41</span><span class="sig">5G<span class="bat"></span></span></div>
+          <div class="m-header">
+            <div class="m-brand"><span class="mark">深</span><b>深面</b></div>
+            <span class="r">不替你说得更好</span>
+          </div>
+          <div class="m-body">
+            <div class="m-dots"><i class="on"></i><i></i><i></i><i></i></div>
+            <div class="m-eyebrow" style="margin-top:12px;">只围绕你的真实项目发问</div>
+            <div class="m-title">把简历里的每一句，<br><em>问到经得起推敲。</em></div>
+            <p class="m-lead">不是通用题库，也不替你编造答案。选一段项目经历，经历一场有依据、有追问、有复盘的模拟面试。</p>
+            <div class="m-points">
+              <div class="m-point"><span class="ico">锚</span><span><strong>锚定简历原文</strong><span>每个问题都来自你选中的项目</span></span></div>
+              <div class="m-point"><span class="ico">四</span><span><strong>四维连续深挖</strong><span>指标、贡献、权衡与复盘归因</span></span></div>
+              <div class="m-point"><span class="ico">证</span><span><strong>证据化复盘</strong><span>指出具体缺口，给出填空式改写</span></span></div>
+            </div>
+            <div class="m-auth">
+              <div class="lock">锁</div>
+              <h2>输入口令，开始演练</h2>
+              <p class="desc">口令用于控制内测访问，不会要求你注册账号。</p>
+              <label class="field-label">访问口令</label>
+              <div class="input">请输入访问口令</div>
+              <div class="hint-row"><span>默认口令：<code>INTERVIEW2026</code></span><span>一键填入</span></div>
+              <div class="btn">进入演练 →</div>
+              <div class="m-privacy"><span>盾</span><span>本机生成匿名访客标识，用于恢复进度。不会保存简历原文件。</span></div>
+            </div>
+          </div>
+          <div class="home-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手机 02 -->
+    <div class="phone-block">
+      <div class="screen-label"><b>02</b>解析核对台<span>材料、卡片、配置纵向堆叠，主操作吸底</span></div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="phone-in">
+          <div class="statusbar"><span>9:42</span><span class="sig">5G<span class="bat"></span></span></div>
+          <div class="m-header">
+            <div class="m-brand"><span class="mark">深</span><b>深面</b></div>
+            <div class="m-dots"><i></i><i class="on"></i><i></i><i></i></div>
+          </div>
+          <div class="m-body">
+            <div class="m-head">
+              <div>
+                <h1>先选择一段值得深挖的经历</h1>
+                <p>上传或粘贴项目，AI 切块后仍需你核对事实与边界。</p>
+              </div>
+            </div>
+            <div class="m-panel">
+              <div class="m-panel-head"><h2>01 提供项目材料</h2><span>≤ 10MB</span></div>
+              <div class="m-tabs"><span class="m-tab on">上传简历</span><span class="m-tab">粘贴文本</span></div>
+              <div class="m-drop">
+                <div class="up">↑</div>
+                <h3>拖拽或 <span>选择本地文件</span></h3>
+                <p>PDF / DOCX / TXT</p>
+              </div>
+            </div>
+            <div class="m-panel">
+              <div class="m-panel-head"><h2>02 核对项目卡片</h2><span>可编辑</span></div>
+              <div class="m-pj">
+                <div class="top"><strong>校园小程序增长项目</strong><span class="badge">项目负责人</span></div>
+                <p>2024.09 - 2025.01 · 负责校园渠道拉新与留存活动设计</p>
+                <div class="metric-row"><span class="metric">新增用户 +20%</span><span class="metric">次日留存 +5%</span></div>
+              </div>
+            </div>
+            <div class="m-panel">
+              <div class="m-panel-head"><h2>03 配置这场演练</h2><span>岗位决定侧重点</span></div>
+              <div class="m-roles">
+                <span class="m-role on">产品</span><span class="m-role">运营</span><span class="m-role">商分</span><span class="m-role">管培</span>
+              </div>
+              <div class="m-mode on"><span class="radio"></span><span><strong>温和教练模式</strong><small>答不上来时给一句拆解思路，不代编答案。</small></span></div>
+              <div class="m-mode"><span class="radio"></span><span><strong>实战压力面模式</strong><small>直戳硬伤，绕开问题直接追问。</small></span></div>
+              <div class="m-confirm"><span class="check">✓</span><span>我已核对卡片，确认项目边界与内容准确。</span></div>
+            </div>
+          </div>
+          <div class="m-cta">开始项目深挖 →</div>
+          <div class="m-cta-note">最多 6 轮有效问答</div>
+          <div class="home-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手机 03 -->
+    <div class="phone-block">
+      <div class="screen-label"><b>03</b>多轮深挖<span>对话占满首屏，进度与矛盾以横条呈现</span></div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="phone-in">
+          <div class="statusbar"><span>9:48</span><span class="sig">5G<span class="bat"></span></span></div>
+          <div class="m-iv-top">
+            <span class="m-back">‹</span>
+            <div class="t"><b>校园小程序增长项目</b><span>产品 · 温和教练 · 第 3 轮</span></div>
+            <span class="m-end">结束</span>
+          </div>
+          <div class="m-meta-strip">
+            <span>3 / 6 有效轮次</span>
+            <span>5 / 12 请求</span>
+            <span class="warn-chip">! 事实矛盾待核实</span>
+          </div>
+          <div class="m-chat">
+            <div class="m-msg m-ai">
+              <div class="who">面试官</div>
+              <div class="m-bubble"><span class="dimtag">指标口径</span>你提到新增用户提升了 20%，这个 20% 的统计周期和比较基线分别是什么？</div>
+            </div>
+            <div class="m-msg m-me">
+              <div class="who">我</div>
+              <div class="m-bubble">活动上线前日均新增 120 人，上线一个月后稳定在 144 人左右，按自然周均值算的。</div>
+            </div>
+            <div class="m-msg m-ai">
+              <div class="who">面试官</div>
+              <div class="m-bubble"><span class="dimtag">个人贡献</span>这 144 人里，有多少来自你负责的校园渠道？有没有排除自然增长？</div>
+            </div>
+            <div class="typing"><i></i><i></i><i></i>面试官正在组织追问</div>
+          </div>
+          <div class="m-composer">
+            <div class="box">结合真实经历作答，说明背景、动作、结果与依据……</div>
+            <div class="row"><span>回答仅在你确认后发送</span><span class="send">发送</span></div>
+          </div>
+          <div class="home-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手机 04 -->
+    <div class="phone-block">
+      <div class="screen-label"><b>04</b>结构化复盘<span>评分、漏洞、改写与反馈依次纵向展开</span></div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="phone-in">
+          <div class="statusbar"><span>9:56</span><span class="sig">5G<span class="bat"></span></span></div>
+          <div class="m-header">
+            <div class="m-brand"><span class="mark">深</span><b>深面</b></div>
+            <div class="m-dots"><i></i><i></i><i></i><i class="on"></i></div>
+          </div>
+          <div class="m-rp">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+              <div><h1>这场深挖，暴露了什么？</h1><p class="sub">基于真实问答与项目材料生成</p></div>
+              <span class="export">↓ 导出</span>
+            </div>
+            <div class="m-metas"><span>产品经理</span><span>温和教练</span><span>6 / 6 轮</span><span>8 / 12 请求</span></div>
+            <div class="m-alert">
+              <span class="ai">!</span>
+              <div><strong>事实矛盾预警</strong><p>简历写 20%，第 2 轮回答提到有效新增约 5%，建议统一口径后再表述。</p></div>
+            </div>
+            <div class="m-rcard">
+              <h3><span class="n">1</span>四维证据审查</h3>
+              <div class="m-score"><b>指标与结果</b><span class="bar"><i style="width:78%"></i></span><em>较好</em></div>
+              <div class="m-score"><b>个人贡献</b><span class="bar"><i style="width:52%"></i></span><em>偏弱</em></div>
+              <div class="m-score"><b>方案权衡</b><span class="bar"><i style="width:34%"></i></span><em>缺失</em></div>
+              <div class="m-score"><b>复盘归因</b><span class="bar"><i style="width:61%"></i></span><em>一般</em></div>
+            </div>
+            <div class="m-rcard">
+              <h3><span class="n">2</span>核心漏洞</h3>
+              <div class="m-quote">原句：<b>“我们团队做了一个裂变活动”</b> —— 全轮未说明你本人负责的动作与决策。</div>
+            </div>
+            <div class="m-rcard">
+              <h3><span class="n">3</span>改写建议</h3>
+              <div class="m-quote" style="border-left-color:#3157d5;">负责校园小程序拉新：设计 3 场院系裂变活动，独立完成渠道排期与激励规则；活动期日均新增从 120 提升至 144，我负责渠道贡献约 60%。</div>
+            </div>
+            <div class="m-fb">
+              <h3>这场追问对你有帮助吗？</h3>
+              <p>一秒评价，用于改进后续问题质量。</p>
+              <div class="m-rates"><span>很有收获</span><span>问得一般</span><span>有槽要吐</span></div>
+            </div>
+            <div class="m-next">
+              <div><h3>换一段经历再练一次</h3><p>项目卡片保留，对话与草稿重置。</p></div>
+              <span class="b">再练 →</span>
+            </div>
+          </div>
+          <div class="home-bar"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="doc-foot">
+    原型图仅用于设计评审与交付说明，交互逻辑以实际运行页面为准。配色、字号与文案均取自当前项目前端实现。
+  </footer>
+
+</div>
+</body>
+</html>
