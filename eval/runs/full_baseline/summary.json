@@ -4,7 +4,7 @@
   "cases": 32,
   "avg": {
     "pertinence": 4.81,
-    "effectiveness": 3.97,
+    "effectiveness": 4.0,
     "actionability": 4.12
   },
   "rules": {
@@ -12,12 +12,13 @@
     "caliber_rate": 0.65,
     "duplicate_rate": 0.0,
     "multi_question_rate": 0.963,
+    "cross_dimension_rate": 0.169,
     "protocol_leak_rate": 0.0,
     "empty_phrase_hits": 0,
     "flaw_anchor_rate": 1.0,
     "report_ok_rate": 1.0
   },
-  "judge_tokens": 57088,
-  "judge_cost_cny": 0.145352,
-  "scored_at": "2026-12-22 09:34:14"
+  "judge_tokens": 57231,
+  "judge_cost_cny": 0.146496,
+  "scored_at": "2026-12-22 09:56:03"
 }

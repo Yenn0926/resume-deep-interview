@@ -1,0 +1,11 @@
+{
+  "tag": "v3",
+  "model": "deepseek-chat",
+  "cases": 32,
+  "failed_cases": 0,
+  "total_tokens": 378741,
+  "total_cost_cny": 1.096332,
+  "elapsed_sec": 275.2,
+  "max_turns": 6,
+  "finished_at": "2026-12-22 09:55:26"
+}

@@ -30,6 +30,14 @@ CALIBER_WORDS = (
     "自然增长", "大盘", "转化", "绝对值", "占比", "拆开", "对照组",
 )
 
+# 四个维度的话题词，用于识别一条追问是否跨维度换题
+DIMENSION_TOPICS = {
+    "口径": ("口径", "分母", "周期", "基线", "统计", "样本", "绝对值", "占比", "自然增长", "大盘"),
+    "贡献": ("你本人", "你自己", "个人", "拍板", "独立", "团队", "分工", "谁负责", "谁做", "主导"),
+    "权衡": ("为什么选", "为什么没选", "方案", "替代", "取舍", "成本更低", "权衡", "备选"),
+    "复盘": ("复盘", "如果重来", "下次", "反思", "总结", "教训"),
+}
+
 # 报告禁止出现的空话，与 P3 黑名单一致
 EMPTY_PHRASES = (
     "逻辑不够清晰", "表达可以更有条理", "建议增加数据支撑",
@@ -62,6 +70,18 @@ def rule_metrics(record: dict[str, Any]) -> dict[str, Any]:
     with_number = sum(1 for text in questions if re.search(r"\d", text))
     with_caliber = sum(1 for text in questions if any(word in text for word in CALIBER_WORDS))
     multi_question = sum(1 for text in questions if text.count("？") + text.count("?") > 1)
+
+    # 跨维度堆问：同一条追问同时命中两个及以上维度话题，才是真正稀释焦点的情况
+    cross_dimension = 0
+    for text in questions:
+        hit = sum(
+            1
+            for words in DIMENSION_TOPICS.values()
+            if any(word in text for word in words)
+        )
+        if hit >= 2:
+            cross_dimension += 1
+
     protocol_leak = sum(
         1 for text in questions if any(token in text for token in PROTOCOL_LEAKS)
     )
@@ -103,6 +123,7 @@ def rule_metrics(record: dict[str, Any]) -> dict[str, Any]:
         "number_quote_rate": round(with_number / total, 3),
         "caliber_rate": round(with_caliber / total, 3),
         "multi_question_rate": round(multi_question / total, 3),
+        "cross_dimension_rate": round(cross_dimension / total, 3),
         "protocol_leak_count": protocol_leak,
         "duplicate_rate": round(duplicates / pairs, 3) if pairs else 0.0,
         "empty_phrase_hits": empty_hits,
@@ -251,6 +272,7 @@ async def main() -> int:
             "caliber_rate": rule_average("caliber_rate"),
             "duplicate_rate": rule_average("duplicate_rate"),
             "multi_question_rate": rule_average("multi_question_rate"),
+            "cross_dimension_rate": rule_average("cross_dimension_rate"),
             "protocol_leak_rate": round(
                 sum(item["rules"]["protocol_leak_count"] for item in scored)
                 / max(1, sum(item["rules"]["question_count"] for item in scored)),

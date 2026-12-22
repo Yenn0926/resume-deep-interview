@@ -1,0 +1,24 @@
+{
+  "tag": "v3",
+  "model": "deepseek-chat",
+  "cases": 32,
+  "avg": {
+    "pertinence": 4.91,
+    "effectiveness": 4.03,
+    "actionability": 4.12
+  },
+  "rules": {
+    "number_quote_rate": 0.681,
+    "caliber_rate": 0.644,
+    "duplicate_rate": 0.0,
+    "multi_question_rate": 0.975,
+    "cross_dimension_rate": 0.2,
+    "protocol_leak_rate": 0.0,
+    "empty_phrase_hits": 0,
+    "flaw_anchor_rate": 1.0,
+    "report_ok_rate": 1.0
+  },
+  "judge_tokens": 59460,
+  "judge_cost_cny": 0.150492,
+  "scored_at": "2026-12-22 09:57:09"
+}
