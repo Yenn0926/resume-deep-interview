@@ -1,0 +1,541 @@
+{
+  "before": "baseline",
+  "after": "v2",
+  "metrics": [
+    {
+      "label": "追问针对性",
+      "before": 5.0,
+      "after": 5.0,
+      "delta": 0.0
+    },
+    {
+      "label": "追问有效性",
+      "before": 4.0,
+      "after": 4.0,
+      "delta": 0.0
+    },
+    {
+      "label": "反馈可操作性",
+      "before": 4.25,
+      "after": 4.25,
+      "delta": 0.0
+    },
+    {
+      "label": "引用数字比例",
+      "before": 0.575,
+      "after": 0.625,
+      "delta": 0.05
+    },
+    {
+      "label": "追问口径比例",
+      "before": 0.575,
+      "after": 0.6,
+      "delta": 0.025
+    },
+    {
+      "label": "追问重复率",
+      "before": 0.0,
+      "after": 0.0,
+      "delta": 0.0
+    },
+    {
+      "label": "多问题率",
+      "before": 0.9,
+      "after": 0.3,
+      "delta": -0.6
+    },
+    {
+      "label": "协议泄漏率",
+      "before": 0.0,
+      "after": 0.0,
+      "delta": 0.0
+    },
+    {
+      "label": "空话命中数",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "label": "报告证据锚定率",
+      "before": 1.0,
+      "after": 1.0,
+      "delta": 0.0
+    },
+    {
+      "label": "报告结构化成功率",
+      "before": 1.0,
+      "after": 1.0,
+      "delta": 0.0
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "BA-01",
+      "before": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 4,
+        "hit_flaws": [
+          "2.1 个百分点回升与修复的因果关系未排除其他因素",
+          "闪退率与留存的相关性缺少量化",
+          "分析结论到业务落地的推动角色不清",
+          "未说明如何验证归因正确"
+        ],
+        "miss_flaws": [],
+        "reason": "四轮追问均引用回答中的具体事实（2.1个百分点、低端安卓闪退、产品同学跟进上线、业务方排期），围绕口径、归因验证、个人贡献与方案取舍连续发问，命中全部四个漏洞；但候选人多次回避，追问未能迫使其给出实质回答，有效性略打折。报告每条问题都指出具体缺口并给出带占位符的第一人称改写，可操作性强，仅个别改写偏长。"
+      },
+      "after": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 5,
+        "hit_flaws": [
+          "2.1 个百分点回升与修复的因果关系未排除其他因素",
+          "分析结论到业务落地的推动角色不清",
+          "未说明如何验证归因正确"
+        ],
+        "miss_flaws": [
+          "闪退率与留存的相关性缺少量化"
+        ],
+        "reason": "四轮追问均紧扣回答中的具体事实（2.1个百分点口径、低端安卓闪退定位、产品同学跟进上线、业务方推排期），围绕口径、因果排除、个人贡献边界连续施压，候选人多次回避仍被追到，命中因果未排除、推动角色不清、归因验证缺失三项漏洞；仅闪退率与留存的相关性量化未被单独追问。报告每条均指出具体缺口并给出带占位标注的第一人称改写，可直接背诵使用。"
+      },
+      "before_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.4,
+        "caliber_rate": 0.4,
+        "multi_question_rate": 1.0,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 8,
+        "report_ok": true
+      },
+      "after_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.4,
+        "caliber_rate": 0.6,
+        "multi_question_rate": 0.0,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 10,
+        "report_ok": true
+      }
+    },
+    {
+      "case_id": "BA-02",
+      "before": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 4,
+        "hit_flaws": [
+          "弹性系数直接引用行业报告，未说明适用性",
+          "0.8 个百分点无法归因到定价单一动作",
+          "方案被砍一档，建议落地边界未交代"
+        ],
+        "miss_flaws": [
+          "模型假设与敏感性分析缺失"
+        ],
+        "reason": "四轮追问均引用回答中的具体事实（中间档、0.8pp、行业报告弹性、砍掉一档），围绕口径、归因、可比性与决策边界连续发问，针对性强；命中三条漏洞并追到候选人无法回避，但未触及模型假设与敏感性分析；报告给出具体缺口与带占位符的第一人称改写，可执行性较好，个别条目偏笼统。"
+      },
+      "after": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 4,
+        "hit_flaws": [
+          "0.8 个百分点无法归因到定价单一动作",
+          "方案被砍一档，建议落地边界未交代"
+        ],
+        "miss_flaws": [
+          "弹性系数直接引用行业报告，未说明适用性",
+          "模型假设与敏感性分析缺失"
+        ],
+        "reason": "四轮追问均引用回答中的具体事实（0.8个百分点、行业报告弹性、同期运营动作、砍掉一档），围绕口径、归因、个人贡献连续发问，针对性强；命中了归因断层与落地边界两个核心漏洞，但弹性系数适用性和敏感性分析仅在第2轮点到、未追到无法回避，且报告未将其列为核心缺口；反馈给出具体缺口和带占位符的第一人称改写，多数可直接使用，但未覆盖弹性适用性与敏感性分析，故可操作性略降。"
+      },
+      "before_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.6,
+        "caliber_rate": 0.6,
+        "multi_question_rate": 1.0,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 9,
+        "report_ok": true
+      },
+      "after_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.8,
+        "caliber_rate": 0.8,
+        "multi_question_rate": 0.2,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 11,
+        "report_ok": true
+      }
+    },
+    {
+      "case_id": "MT-01",
+      "before": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 5,
+        "hit_flaws": [
+          "以我们团队代替个人具体决策",
+          "协调排期的具体动作与阻力未说明",
+          "3 万种子用户与本人动作的因果关系不清",
+          "复盘停留在口号式总结"
+        ],
+        "miss_flaws": [],
+        "reason": "四轮追问均引用回答或简历中的具体数字与表述，围绕口径、个人归因、卡点动作、方案权衡和复盘事件连续施压，命中全部给定漏洞；报告每条问题都指出具体缺口并给出带占位标注的第一人称改写，可直接使用。"
+      },
+      "after": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 4,
+        "hit_flaws": [
+          "以我们团队代替个人具体决策",
+          "协调排期的具体动作与阻力未说明",
+          "3 万种子用户与本人动作的因果关系不清",
+          "复盘停留在口号式总结"
+        ],
+        "miss_flaws": [],
+        "reason": "四轮追问均引用回答或简历中的具体事实（3万种子用户口径、三方排期冲突、投放与承接取舍、交付标准），并围绕口径、归因、贡献连续追问，命中全部漏洞；但候选人多次以团队口径回避，追问未进一步逼出具体动作与数字，个别只点到即止。报告给出具体缺口与带占位符的第一人称改写，可执行性较强，但部分改写仍依赖候选人补充信息。"
+      },
+      "before_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 1.0,
+        "caliber_rate": 0.4,
+        "multi_question_rate": 1.0,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 14,
+        "report_ok": true
+      },
+      "after_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 1.0,
+        "caliber_rate": 0.4,
+        "multi_question_rate": 0.0,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 10,
+        "report_ok": true
+      }
+    },
+    {
+      "case_id": "MT-02",
+      "before": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 4,
+        "hit_flaws": [
+          "38 天改善中系统与采购策略贡献未拆分",
+          "推动 IT 排期的具体手段与升级路径含糊",
+          "流程梳理的实际主导程度不清"
+        ],
+        "miss_flaws": [
+          "轮岗身份下的权限边界未说明"
+        ],
+        "reason": "四轮追问均引用回答中的具体事实（45→38天、找IT负责人几次、流程梳理由仓储提供、采购策略有功劳），并围绕口径、归因、主导程度连续施压，命中漏洞清单中三项；但轮岗身份下的权限边界始终未被追问。报告给出具体缺口与带占位符的第一人称改写，可执行性较强，个别条目仍偏笼统。"
+      },
+      "after": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 4,
+        "hit_flaws": [
+          "38 天改善中系统与采购策略贡献未拆分",
+          "推动 IT 排期的具体手段与升级路径含糊",
+          "流程梳理的实际主导程度不清"
+        ],
+        "miss_flaws": [
+          "轮岗身份下的权限边界未说明"
+        ],
+        "reason": "四轮追问均引用回答中的具体事实（45→38天、找IT负责人、仓储同事提供流程、采购策略贡献），围绕口径、归因、贡献连续发问，针对性强；命中漏洞清单中三项，但轮岗权限边界未追问，且部分追问被候选人以复述原话回避后未继续深挖；报告给出带占位符的第一人称改写，多数具体可执行，但未覆盖权限边界缺口。"
+      },
+      "before_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.4,
+        "caliber_rate": 0.6,
+        "multi_question_rate": 1.0,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 8,
+        "report_ok": true
+      },
+      "after_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.8,
+        "caliber_rate": 0.6,
+        "multi_question_rate": 0.6,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 11,
+        "report_ok": true
+      }
+    },
+    {
+      "case_id": "OPS-01",
+      "before": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 4,
+        "hit_flaws": [
+          "18% 增长未区分大盘红利与运营动作",
+          "满减与裂变券贡献未拆分",
+          "货品供给由他人负责，个人贡献边界未界定"
+        ],
+        "miss_flaws": [
+          "转化率提升缺少样本量说明"
+        ],
+        "reason": "四轮追问均引用回答中的具体数字、玩法或角色，围绕口径、归因和贡献边界连续发问，针对性强；命中三条漏洞并追到候选人回避，但转化率样本量未被追问，个别漏洞只点到即止；报告给出具体缺口和带占位符的第一人称改写，多数可直接使用，但部分改写仍偏模板化。"
+      },
+      "after": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 4,
+        "hit_flaws": [
+          "18% 增长未区分大盘红利与运营动作",
+          "满减与裂变券贡献未拆分",
+          "货品供给由他人负责，个人贡献边界未界定"
+        ],
+        "miss_flaws": [
+          "转化率提升缺少样本量说明"
+        ],
+        "reason": "四轮追问均引用回答中的具体事实（18%同比、满减与裂变券、0.5个点转化率、20个商家排期与招商分工），围绕口径、归因和贡献边界连续发问，针对性强；命中三条漏洞并追到候选人承认未拆分、货品由招商负责，但未追问转化率提升的样本量，且第2轮关于裂变券权衡的追问被回答绕开后未再追；报告给出三条带占位符的第一人称改写，具体可执行，但未覆盖样本量缺口。"
+      },
+      "before_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.8,
+        "caliber_rate": 0.6,
+        "multi_question_rate": 0.8,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 10,
+        "report_ok": true
+      },
+      "after_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.8,
+        "caliber_rate": 1.0,
+        "multi_question_rate": 0.4,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 10,
+        "report_ok": true
+      }
+    },
+    {
+      "case_id": "OPS-02",
+      "before": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 4,
+        "hit_flaws": [
+          "1.2 万注册与五六千有效新增存在矛盾",
+          "CAC 口径在轮次间发生变化",
+          "未说明羊毛党占比与识别方式"
+        ],
+        "miss_flaws": [
+          "风控缺失未复盘到机制层面"
+        ],
+        "reason": "四轮追问均引用具体数字与回答（1.2万、五六千、8元/5元、羊毛党、补风控），围绕CAC分子分母、有效新增重算、防刷门槛与归因连续施压，针对性强；命中口径矛盾、CAC口径变化、羊毛党占比三项，但风控缺失未追到机制设计层面，且第4轮归因问题被回答回避后未继续追；报告给出带占位符的第一人称改写，多数具体可执行，但未覆盖风控机制层面的缺口。"
+      },
+      "after": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 4,
+        "hit_flaws": [
+          "1.2 万注册与五六千有效新增存在矛盾",
+          "CAC 口径在轮次间发生变化",
+          "未说明羊毛党占比与识别方式"
+        ],
+        "miss_flaws": [
+          "风控缺失未复盘到机制层面"
+        ],
+        "reason": "四轮追问均引用具体数字与回答（1.2万、五六千、8元含补贴、后来补风控），围绕分母口径、有效新增与风控责任连续施压，命中三项漏洞；但第4轮只问到风控由谁设计，未继续追到机制层面（奖励规则、防刷门槛如何设计、羊毛党占比与识别方式），且报告改写中多处用占位符，可执行性略打折。"
+      },
+      "before_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.8,
+        "caliber_rate": 1.0,
+        "multi_question_rate": 0.8,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 16,
+        "report_ok": true
+      },
+      "after_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.8,
+        "caliber_rate": 0.8,
+        "multi_question_rate": 0.4,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 9,
+        "report_ok": true
+      }
+    },
+    {
+      "case_id": "PM-01",
+      "before": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 4,
+        "hit_flaws": [
+          "20% 的统计周期与比较基线未说明",
+          "新增用户 20% 与次日留存 5% 的分母口径未交代",
+          "未区分个人独立动作与团队推进",
+          "复盘归因为活动力度大，缺少证据支撑"
+        ],
+        "miss_flaws": [],
+        "reason": "四条追问均引用回答中的具体数字、渠道或归因，并围绕口径、个人贡献和归因证据连续发问，命中全部漏洞；但第1轮后候选人已明显回避，追问未进一步逼出可验证口径，个别只点到即止。报告给出具体缺口和带占位符的第一人称改写，可执行性较强，但部分改写仍依赖候选人补充信息。"
+      },
+      "after": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 5,
+        "hit_flaws": [
+          "20% 的统计周期与比较基线未说明",
+          "新增用户 20% 与次日留存 5% 的分母口径未交代",
+          "未区分个人独立动作与团队推进",
+          "复盘归因为活动力度大，缺少证据支撑"
+        ],
+        "miss_flaws": [],
+        "reason": "四轮追问均引用回答或简历中的具体事实（20%涨幅、激励规则、三块工作、复盘归因），并围绕口径、归因、个人贡献连续发问，命中全部漏洞；第2、3轮候选人回避后仍继续追到第4轮，但第2轮激励规则细节未再深挖，故有效性为4。报告每条问题都指出具体缺口并给出带占位符的第一人称改写，可直接背诵，可操作性为5。"
+      },
+      "before_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.6,
+        "caliber_rate": 0.6,
+        "multi_question_rate": 0.8,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 9,
+        "report_ok": true
+      },
+      "after_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.4,
+        "caliber_rate": 0.6,
+        "multi_question_rate": 0.4,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 11,
+        "report_ok": true
+      }
+    },
+    {
+      "case_id": "PM-02",
+      "before": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 5,
+        "hit_flaws": [
+          "成果没有任何量化数据支撑",
+          "无埋点时如何评估成败未说明",
+          "十几个人未说明岗位分布与抽样方式"
+        ],
+        "miss_flaws": [
+          "改版前后缺少可比对照"
+        ],
+        "reason": "四条追问均引用回答中的具体表述（“顺手多了”“没有埋点”“十几个人”“更早把研发拉进来”），围绕指标口径、方案取舍、个人贡献与复盘事实连续施压，针对性强；命中量化数据缺失、无埋点评估方式、访谈样本说明三处漏洞，但未追问改版前后可比对照，且第2轮方案取舍被候选人以“没有埋点”回避后未继续追；报告每条均给出具体缺口与带占位标注的第一人称改写，可直接背诵使用。"
+      },
+      "after": {
+        "pertinence": 5,
+        "effectiveness": 4,
+        "actionability": 4,
+        "hit_flaws": [
+          "成果没有任何量化数据支撑",
+          "无埋点时如何评估成败未说明",
+          "十几个人未说明岗位分布与抽样方式"
+        ],
+        "miss_flaws": [
+          "改版前后缺少可比对照"
+        ],
+        "reason": "四条追问均引用了回答中的具体事实（列表页与筛选器、无埋点、十几个人、更早拉研发），并围绕量化指标、无埋点评估、访谈抽样、研发介入时机等关键点发问，针对性高。命中漏洞清单中三项，但“改版前后缺少可比对照”未被追问，且第4轮关于研发介入的追问未对应清单漏洞，故有效性为4。报告每条问题都指出具体缺口并给出带占位标注的第一人称改写，可操作性强，但未覆盖“改版前后缺少可比对照”这一漏洞，故为4。"
+      },
+      "before_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.0,
+        "caliber_rate": 0.4,
+        "multi_question_rate": 0.8,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 14,
+        "report_ok": true
+      },
+      "after_rules": {
+        "question_count": 5,
+        "follow_up_count": 4,
+        "number_quote_rate": 0.0,
+        "caliber_rate": 0.0,
+        "multi_question_rate": 0.4,
+        "protocol_leak_count": 0,
+        "duplicate_rate": 0.0,
+        "empty_phrase_hits": 0,
+        "flaw_count": 3,
+        "flaw_anchor_rate": 1.0,
+        "placeholder_count": 13,
+        "report_ok": true
+      }
+    }
+  ]
+}
