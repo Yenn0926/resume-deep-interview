@@ -3,22 +3,23 @@
   "model": "deepseek-chat",
   "cases": 32,
   "avg": {
-    "pertinence": 4.81,
-    "effectiveness": 4.0,
-    "actionability": 4.12
+    "pertinence": 4.91,
+    "effectiveness": 4.09,
+    "actionability": 4.06
   },
   "rules": {
     "number_quote_rate": 0.525,
     "caliber_rate": 0.65,
     "duplicate_rate": 0.0,
     "multi_question_rate": 0.963,
-    "cross_dimension_rate": 0.169,
+    "cross_dimension_rate": 0.006,
     "protocol_leak_rate": 0.0,
     "empty_phrase_hits": 0,
     "flaw_anchor_rate": 1.0,
     "report_ok_rate": 1.0
   },
-  "judge_tokens": 57231,
-  "judge_cost_cny": 0.146496,
-  "scored_at": "2026-12-22 09:56:03"
+  "judge_tokens": 60248,
+  "judge_cost_cny": 0.150904,
+  "coverage": {},
+  "scored_at": "2026-12-22 10:10:14"
 }
